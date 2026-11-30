@@ -8,6 +8,13 @@ import {
   aguinaldoSections,
   aguinaldoSources,
 } from "./aguinaldoContent";
+import {
+  extraToolFaqs,
+  finiquitoSections,
+  liquidacionSections,
+  sdiSections,
+  vacacionesSections,
+} from "./toolContent";
 import { pagePath } from "./site";
 
 export type PageKind = "tool" | "article" | "legal";
@@ -88,6 +95,7 @@ const toolFaqs: Record<ToolKind, PageFaq[]> = {
       answer:
         "No siempre. El finiquito cubre prestaciones pendientes o proporcionales. La liquidación o indemnización se revisa en escenarios como despido injustificado o acuerdo con indemnización.",
     },
+    extraToolFaqs.finiquito,
     ...commonFaq,
   ],
   liquidacion: [
@@ -101,6 +109,7 @@ const toolFaqs: Record<ToolKind, PageFaq[]> = {
       answer:
         "No en todos los escenarios. Puede depender de la vía legal, del tipo de despido y del acuerdo o resolución aplicable. Por eso conviene revisar este concepto separado del finiquito.",
     },
+    extraToolFaqs.liquidacion,
     ...commonFaq,
   ],
   aguinaldo: aguinaldoFaqs,
@@ -115,6 +124,7 @@ const toolFaqs: Record<ToolKind, PageFaq[]> = {
       answer:
         "La prima vacacional mínima se estima como 25% del importe de vacaciones. Algunas empresas pagan un porcentaje mayor por contrato o política interna.",
     },
+    extraToolFaqs.vacaciones,
     ...commonFaq,
   ],
   sdi: [
@@ -128,6 +138,7 @@ const toolFaqs: Record<ToolKind, PageFaq[]> = {
       answer:
         "Esta calculadora inicial no incluye variables, bonos, comisiones ni prestaciones superiores. Si esos conceptos aplican, revísalos con recibos de nómina o con el área de nómina.",
     },
+    extraToolFaqs.sdi,
     ...commonFaq,
   ],
 };
@@ -145,23 +156,7 @@ export const pages: SitePage[] = [
       "Estima el finiquito por renuncia o término de relación laboral en México. Ingresa salario diario, fechas y días pendientes para ver el desglose.",
     quickAnswer:
       "El finiquito en México se estima sumando salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Captura salario diario, fechas reales y días no pagados para obtener un desglose bruto en MXN antes de revisar o firmar un recibo.",
-    sections: [
-      {
-        title: "Qué incluye el finiquito",
-        body:
-          "El finiquito suele incluir salarios pendientes, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. PROFEDET también menciona la prima de antigüedad cuando proceda, por ejemplo en renuncia con 15 años o más de servicio.",
-      },
-      {
-        title: "Cómo usar la calculadora",
-        body:
-          "Usa tu salario diario bruto, la fecha de ingreso, la fecha de salida y los días ya trabajados que aún no se pagaron. El resultado se muestra en pesos mexicanos.",
-      },
-      {
-        title: "Limitaciones del estimador",
-        body:
-          "La herramienta no descuenta ISR, no calcula comisiones variables y asume prestaciones mínimas. Si tienes vacaciones acumuladas de años anteriores, bonos o prestaciones superiores, agrega esos conceptos por separado antes de aceptar un pago.",
-      },
-    ],
+    sections: finiquitoSections(),
     formulaCards: [
       {
         label: "Salario pendiente",
@@ -194,23 +189,7 @@ export const pages: SitePage[] = [
       "Herramienta para estimar una liquidación laboral en México cuando existe despido. Incluye conceptos comunes de indemnización y finiquito.",
     quickAnswer:
       "Una liquidación por despido puede incluir indemnización de tres meses, 20 días por año cuando corresponda, prima de antigüedad y prestaciones pendientes. Usa el resultado como estimación inicial y pide siempre un desglose por concepto.",
-    sections: [
-      {
-        title: "Conceptos estimados",
-        body:
-          "En un despido, PROFEDET indica que la persona trabajadora puede solicitar reinstalación o indemnización de tres meses, además de prestaciones adeudadas como vacaciones, prima vacacional y aguinaldo. Esta calculadora muestra un escenario estimado con indemnización. La calculadora suma los conceptos del desglose sin preguntar por la causa de separación ni excluir automáticamente los que no correspondan a tu caso. Verifica cuáles son aplicables antes de usar el total como referencia.",
-      },
-      {
-        title: "Prima de antigüedad",
-        body:
-          "La estimación usa 12 días por año y aplica un tope de dos salarios mínimos diarios para el salario base de antigüedad.",
-      },
-      {
-        title: "Cuándo pedir asesoría",
-        body:
-          "Si el patrón argumenta una causa de rescisión, si firmaste documentos bajo presión o si hay salarios caídos, convenio o juicio, no uses solo esta cifra. Toma el resultado como una base para revisar tu caso con PROFEDET o un especialista.",
-      },
-    ],
+    sections: liquidacionSections(),
     formulaCards: [
       {
         label: "Indemnización constitucional",
@@ -261,23 +240,7 @@ export const pages: SitePage[] = [
       "Calcula vacaciones proporcionales y prima vacacional mínima del 25% según antigüedad.",
     quickAnswer:
       "Las vacaciones proporcionales se estiman con los días de vacaciones que corresponden por antigüedad y los días trabajados del ciclo. La prima vacacional mínima se calcula como 25% del importe de vacaciones, salvo que tu empresa pague más.",
-    sections: [
-      {
-        title: "Días de vacaciones",
-        body:
-          "La tabla inicia con 12 días el primer año, sube dos días por año hasta el quinto y después aumenta dos días por cada cinco años de servicio.",
-      },
-      {
-        title: "Prima vacacional",
-        body:
-          "La prima vacacional mínima se estima como 25% del importe de vacaciones.",
-      },
-      {
-        title: "Qué periodo estima",
-        body:
-          "La calculadora estima vacaciones proporcionales del ciclo de servicio actual. Si tienes días devengados de ciclos anteriores que no se han pagado o disfrutado, revísalos por separado con tus recibos y contrato.",
-      },
-    ],
+    sections: vacacionesSections(),
     formulaCards: [
       {
         label: "Días proporcionales",
@@ -310,18 +273,7 @@ export const pages: SitePage[] = [
       "Obtén un SDI estimado a partir del salario diario y la antigüedad. Es útil para revisar bases laborales y de seguridad social.",
     quickAnswer:
       "El salario diario integrado estimado suma al salario diario la parte diaria de aguinaldo, vacaciones y prima vacacional mínima. Sirve como referencia rápida, pero no reemplaza una revisión formal de nómina o seguridad social.",
-    sections: [
-      {
-        title: "Factor de integración",
-        body:
-          "El factor suma salario base, aguinaldo mínimo proporcional diario y la parte diaria de vacaciones con prima vacacional mínima. Es una aproximación común para prestaciones mínimas.",
-      },
-      {
-        title: "Uso práctico",
-        body:
-          "El resultado es orientativo. Empresas y sistemas de nómina pueden usar prestaciones superiores, variables salariales o reglas de seguridad social adicionales.",
-      },
-    ],
+    sections: sdiSections(),
     formulaCards: [
       {
         label: "Factor básico",

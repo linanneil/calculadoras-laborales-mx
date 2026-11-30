@@ -81,6 +81,35 @@ const today = "2026-06-15";
     const result = panel.querySelector<HTMLElement>(".result");
     if (!form || !result) return;
 
+    let lastSummary = "";
+
+    const attachCopyHandler = () => {
+      const copyBtn = result.querySelector<HTMLButtonElement>("[data-copy-breakdown]");
+      const status = result.querySelector<HTMLElement>("[data-copy-status]");
+      if (!copyBtn || !status) return;
+      copyBtn.addEventListener("click", async () => {
+        if (!lastSummary) return;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(lastSummary);
+          } else {
+            const area = document.createElement("textarea");
+            area.value = lastSummary;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            document.body.removeChild(area);
+          }
+          status.textContent = "Desglose copiado al portapapeles.";
+        } catch {
+          status.textContent = "No se pudo copiar automáticamente; selecciona el texto manualmente.";
+        }
+      });
+    };
+
     const render = () => {
       const data = new FormData(form);
       const input = {
@@ -91,16 +120,29 @@ const today = "2026-06-15";
         minimumWage: Number(data.get("minimumWage") ?? 315.04),
       };
       const tool = panel.dataset.tool;
+      const heading = panel.querySelector(".tool-heading h2")?.textContent?.trim() || "Estimación laboral";
 
       if (tool === "sdi") {
         const years = Number(data.get("years") ?? 1);
         const total = calculateIntegratedDailySalary(input.dailySalary, years);
+        lastSummary = [
+          `${heading} (Calculadoras Laborales MX)`,
+          `Salario diario bruto: ${formatMxn(input.dailySalary)}`,
+          `Años completos: ${years}`,
+          `SDI estimado: ${formatMxn(total)}`,
+          "Estimación informativa bruta con prestaciones mínimas. No sustituye asesoría legal.",
+        ].join("\n");
         result.innerHTML = `
           <h3>Resultado estimado</h3>
           <p class="total">${formatMxn(total)}</p>
           <p class="muted">Salario diario integrado estimado con prestaciones mínimas.</p>
+          <div class="result-actions">
+            <button type="button" class="copy-button" data-copy-breakdown><i class="ri-file-copy-line" aria-hidden="true"></i><span>Copiar desglose</span></button>
+            <span class="copy-status" data-copy-status aria-live="polite"></span>
+          </div>
           <div class="notice"><i class="ri-information-line" aria-hidden="true"></i><span>Resultado estimado. No sustituye asesoría legal.</span></div>
         `;
+        attachCopyHandler();
         return;
       }
 
@@ -117,13 +159,27 @@ const today = "2026-06-15";
         .map((item) => `<li><span>${item.label}</span><strong>${formatMxn(item.amount)}</strong></li>`)
         .join("");
 
+      lastSummary = [
+        `${heading} (Calculadoras Laborales MX)`,
+        `Salario diario bruto: ${formatMxn(input.dailySalary)} | Periodo: ${input.startDate} a ${input.endDate}`,
+        ...calculated.items.map((item) => `- ${item.label}: ${formatMxn(item.amount)}`),
+        `Total estimado (bruto): ${formatMxn(calculated.total)}`,
+        `${calculated.daysWorked} días considerados, ${calculated.yearsWorked} años completos.`,
+        "Estimación informativa en MXN. No descuenta ISR ni sustituye asesoría legal.",
+      ].join("\n");
+
       result.innerHTML = `
         <h3>Resultado estimado</h3>
         <p class="total">${formatMxn(calculated.total)}</p>
         <ul>${rows}</ul>
         <p class="muted">${calculated.daysWorked} días considerados, ${calculated.yearsWorked} años completos.</p>
+        <div class="result-actions">
+          <button type="button" class="copy-button" data-copy-breakdown><i class="ri-file-copy-line" aria-hidden="true"></i><span>Copiar desglose</span></button>
+          <span class="copy-status" data-copy-status aria-live="polite"></span>
+        </div>
         <div class="notice"><i class="ri-information-line" aria-hidden="true"></i><span>Resultado estimado. Los montos pueden variar según tu caso particular.</span></div>
       `;
+      attachCopyHandler();
     };
 
     form.addEventListener("submit", (event) => {
@@ -268,6 +324,39 @@ const today = "2026-06-15";
 
   :global(.tool-panel .result li strong) {
     white-space: nowrap;
+  }
+
+  :global(.tool-panel .result .result-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 16px;
+  }
+
+  :global(.tool-panel .result .copy-button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: white;
+    color: var(--accent-dark);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :global(.tool-panel .result .copy-button:hover) {
+    background: var(--accent-soft);
+  }
+
+  :global(.tool-panel .result .copy-status) {
+    color: var(--accent-dark);
+    font-size: 0.84rem;
+    font-weight: 600;
   }
 
   :global(.tool-panel .result .notice) {
