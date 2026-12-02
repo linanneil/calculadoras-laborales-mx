@@ -321,8 +321,8 @@ export const pages: SitePage[] = [
   article("checklist-antes-firmar-finiquito", "Checklist antes de firmar finiquito", "Lista breve de documentos, conceptos y alertas antes de firmar un finiquito o convenio."),
   article("finiquito-por-renuncia-mexico", "Finiquito por renuncia en México 2026", "Qué conceptos revisar si renuncias en México: salario pendiente, aguinaldo, vacaciones y prima vacacional."),
   article("como-calcular-liquidacion-por-despido", "Cómo calcular liquidación por despido en México", "Guía práctica para separar indemnización, prima de antigüedad y prestaciones adeudadas tras un despido."),
-  article("cuanto-me-toca-de-finiquito", "Cuánto me toca de finiquito en México", "Datos necesarios para estimar cuanto podría corresponderte de finiquito antes de firmar un recibo."),
-  article("finiquito-si-trabaje-6-meses", "Finiquito si trabaje 6 meses en México", "Ejemplo y conceptos proporcionales comunes cuando la relación laboral duró aproximadamente seis meses."),
+  article("cuanto-me-toca-de-finiquito", "Cuánto me toca de finiquito en México", "Datos necesarios para estimar cuánto podría corresponderte de finiquito antes de firmar un recibo."),
+  article("finiquito-si-trabaje-6-meses", "Finiquito si trabajé 6 meses en México", "Ejemplo y conceptos proporcionales comunes cuando la relación laboral duró aproximadamente seis meses."),
   article("aguinaldo-si-renuncio-antes-de-diciembre", "Aguinaldo si renuncio antes de diciembre", "Cómo estimar el aguinaldo proporcional cuando sales de la empresa antes del pago anual."),
   article("vacaciones-si-renuncio", "Vacaciones si renuncio: qué pasa con los días pendientes", "Cómo revisar vacaciones proporcionales, vacaciones no disfrutadas y prima vacacional al renunciar."),
   article("me-pueden-obligar-a-firmar-renuncia", "¿Me pueden obligar a firmar renuncia?", "Señales de alerta si te piden firmar una renuncia y qué documentos conviene revisar antes de aceptar."),
@@ -331,7 +331,7 @@ export const pages: SitePage[] = [
   article("liquidacion-con-salario-minimo", "Liquidación con salario mínimo en México", "Cómo estimar conceptos de liquidación cuando el salario diario se acerca al salario mínimo vigente."),
   legal("about", "Acerca de Calculadoras Laborales MX", "Conoce el objetivo del sitio y el alcance de nuestras herramientas."),
   legal("contact", "Contacto", "Forma de contacto para comentarios, correcciones y solicitudes editoriales."),
-  legal("privacy-policy", "Política de privacidad", "Información sobre privacidad, analitica y publicidad futura."),
+  legal("privacy-policy", "Política de privacidad", "Información sobre privacidad, analítica y publicidad futura."),
   legal("terms", "Términos de uso", "Condiciones generales para usar este sitio y sus herramientas."),
   legal("disclaimer", "Aviso legal", "Limitaciones importantes sobre cálculos laborales, legales y fiscales."),
   legal("metodologia", "Metodología de cálculo", "Cómo calculamos estimaciones laborales, qué fuentes usamos y qué limitaciones aplican."),
@@ -510,7 +510,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "La regla laboral es federal",
       body:
-        "Para trabajadores del apartado A, la base principal es la Ley Federal del Trabajo. Vivir o trabajar en CDMX no cambia por si solo los días mínimos de aguinaldo, vacaciones o prima vacacional.",
+        "Para trabajadores del apartado A, la base principal es la Ley Federal del Trabajo. Vivir o trabajar en CDMX no cambia por sí solo los días mínimos de aguinaldo, vacaciones o prima vacacional.",
     },
     {
       title: "Datos que debes capturar",
@@ -527,7 +527,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Calculadora de finiquito Puebla: uso recomendado",
       body:
-        "Esta calculadora de finiquito Puebla estima salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Usa reglas laborales federales aplicables en México; Puebla orienta la búsqueda local y posibles trámites, pero no cambia por si sola la fórmula base.",
+        "Esta calculadora de finiquito Puebla estima salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Usa reglas laborales federales aplicables en México; Puebla orienta la búsqueda local y posibles trámites, pero no cambia por sí sola la fórmula base.",
     },
     {
       title: "Cómo calcular finiquito en Puebla",
@@ -549,7 +549,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Uso para trabajadores en Edomex",
       body:
-        "El Estado de México comparte la misma base laboral federal para conceptos mínimos como aguinaldo, vacaciones y prima vacacional. La ubicación ayuda a orientar búsquedas y trámites, pero no cambia por si sola la fórmula base.",
+        "El Estado de México comparte la misma base laboral federal para conceptos mínimos como aguinaldo, vacaciones y prima vacacional. La ubicación ayuda a orientar búsquedas y trámites, pero no cambia por sí sola la fórmula base.",
     },
     {
       title: "Datos para una estimación útil",
@@ -1020,7 +1020,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Conceptos base al renunciar",
       body:
-        "Cuándo renuncias, el finiquito normalmente se concentra en prestaciones ya generadas: salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. La causa de salida no elimina esos conceptos si ya se devengaron.",
+        "Cuando renuncias, el finiquito normalmente se concentra en prestaciones ya generadas: salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. La causa de salida no elimina esos conceptos si ya se devengaron.",
     },
     {
       title: "Datos para estimarlo",
@@ -1139,7 +1139,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Diferencia frente al despido",
       body:
-        "Firmar renuncia puede cambiar la forma en que se interpreta la terminación. Por eso es importante distinguir si realmente renunciaste o si la empresa comunico un despido.",
+        "Firmar renuncia puede cambiar la forma en que se interpreta la terminación. Por eso es importante distinguir si realmente renunciaste o si la empresa comunicó un despido.",
     },
     {
       title: "Antes de aceptar",
@@ -1264,7 +1264,7 @@ function getLegalSections(slug: string): { title: string; body: string }[] {
         "Los datos que escribes en las calculadoras se procesan en tu navegador. La versión inicial no envía salario, fechas ni resultados a un servidor propio.",
     },
     {
-      title: "Analitica y publicidad",
+      title: "Analítica y publicidad",
       body:
         "El sitio puede usar herramientas de medición como Google Analytics o servicios similares para entender tráfico, páginas visitadas, dispositivo, país aproximado y rendimiento técnico. También puede integrar Google AdSense u otras redes publicitarias en el futuro. Esos proveedores pueden usar cookies, identificadores o tecnologías similares para medir anuncios, limitar frecuencia, detectar fraude y personalizar o contextualizar publicidad según sus propias políticas.",
     },
@@ -1431,7 +1431,7 @@ function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" 
           {
             question: "¿El finiquito en Puebla se calcula diferente al resto de México?",
             answer:
-              "Para trabajadores del sector privado, los conceptos mínimos se basan en la Ley Federal del Trabajo. Puebla puede importar para orientación o trámite local, pero no cambia por si sola los días mínimos de aguinaldo, vacaciones o prima vacacional.",
+              "Para trabajadores del sector privado, los conceptos mínimos se basan en la Ley Federal del Trabajo. Puebla puede importar para orientación o trámite local, pero no cambia por sí sola los días mínimos de aguinaldo, vacaciones o prima vacacional.",
           },
           {
             question: "¿Puedo usar esta página como calculadora de liquidación Puebla?",
@@ -1510,7 +1510,7 @@ function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" 
           {
             question: "¿Puedo calcular una referencia antes de reclamar?",
             answer:
-              "Sí. Una estimación por salario pendiente, aguinaldo, vacaciones y prima vacacional te ayuda a ordenar el reclamo y detectar si la empresa omitio algun concepto.",
+              "Sí. Una estimación por salario pendiente, aguinaldo, vacaciones y prima vacacional te ayuda a ordenar el reclamo y detectar si la empresa omitió algún concepto.",
           },
           ...commonFaq,
         ],
@@ -1528,7 +1528,7 @@ function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" 
           {
             question: "¿La liquidación incluye finiquito?",
             answer:
-              "Muchas propuestas de liquidación incluyen también conceptos de finiquito, pero deben aparecer separados. Pide desglose para saber que parte corresponde a prestaciones ya generadas.",
+              "Muchas propuestas de liquidación incluyen también conceptos de finiquito, pero deben aparecer separados. Pide desglose para saber qué parte corresponde a prestaciones ya generadas.",
           },
           {
             question: "¿Por qué la empresa dice finiquito si fue despido?",
@@ -1557,6 +1557,236 @@ function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" 
             question: "¿El aguinaldo proporcional va dentro del finiquito?",
             answer:
               "En una renuncia suele revisarse dentro del finiquito, junto con salario pendiente, vacaciones proporcionales y prima vacacional. Pide que aparezca separado para poder verificarlo.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "vacaciones-proporcionales-mexico":
+      return {
+        quickAnswer:
+          "Las vacaciones proporcionales se calculan multiplicando los días de vacaciones que corresponden según tu antigüedad (desde 12 días en el primer año) por los días trabajados del ciclo actual entre 365, y multiplicando ese resultado por tu salario diario bruto. Además, corresponde una prima vacacional mínima del 25% sobre ese importe.",
+        faqs: [
+          {
+            question: "¿Cuántos días de vacaciones corresponden por año en México?",
+            answer:
+              "Con la tabla vigente de la LFT, corresponden 12 días en el primer año y aumentan 2 días por año hasta llegar a 20 días en el quinto año; a partir del sexto año suben 2 días por cada cinco años de antigüedad.",
+          },
+          {
+            question: "¿Cómo se calcula la prima vacacional de vacaciones proporcionales?",
+            answer:
+              "La prima vacacional mínima legal es del 25% sobre el importe de las vacaciones proporcionales. Si tu contrato o empresa otorga un porcentaje mayor, debes usar ese porcentaje para tu cálculo real.",
+          },
+          {
+            question: "¿La calculadora descuenta días de vacaciones ya disfrutados?",
+            answer:
+              "No. La calculadora estima las vacaciones proporcionales y su prima vacacional del ciclo de servicio actual sin descontar vacaciones ya tomadas ni sumar saldos de ciclos anteriores; revisa esos días aparte con tus recibos.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "vacaciones-si-renuncio":
+      return {
+        quickAnswer:
+          "Si renuncias, no pierdes las vacaciones proporcionales generadas en tu ciclo actual ni la prima vacacional mínima del 25%. Ambos conceptos suelen incluirse en el finiquito, ajustando por separado los días que ya hayas disfrutado o los saldos pendientes de ciclos anteriores.",
+        faqs: [
+          {
+            question: "¿Me pagan las vacaciones no disfrutadas si renuncio voluntariamente?",
+            answer:
+              "Sí. Las vacaciones generadas y no disfrutadas, así como las proporcionales del ciclo en curso y su prima vacacional mínima del 25%, forman parte de los conceptos que se revisan en el finiquito por renuncia.",
+          },
+          {
+            question: "¿Qué pasa si ya tomé parte de mis vacaciones antes de renunciar?",
+            answer:
+              "La empresa puede descontar del saldo del ciclo los días de vacaciones que ya hayas disfrutado con autorización. Conserva tus solicitudes aprobadas y recibos para verificar que el descuento coincida.",
+          },
+          {
+            question: "¿Cómo estimar mis vacaciones al renunciar con la herramienta?",
+            answer:
+              "Usa la calculadora de vacaciones proporcionales con tu salario diario bruto, fecha de ingreso y fecha de salida. La herramienta estima el ciclo actual sin descontar días ya tomados ni sumar años previos.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "como-calcular-finiquito-mexico":
+      return {
+        quickAnswer:
+          "Para calcular el finiquito en México, suma cuatro conceptos brutos: días trabajados pendientes de pago, aguinaldo proporcional (mínimo 15 días al año), vacaciones proporcionales según tu antigüedad y prima vacacional mínima del 25% sobre esas vacaciones. Revisa cada concepto por separado antes de firmar.",
+        faqs: [
+          {
+            question: "¿Qué datos necesito para calcular mi finiquito?",
+            answer:
+              "Necesitas tu salario diario bruto, fecha de ingreso, fecha de salida y días trabajados pendientes de pago. Si tienes días de vacaciones ya tomados o prestaciones superiores a las mínimas de ley, tenlos a la mano para ajustar la revisión.",
+          },
+          {
+            question: "¿Cómo se calcula la parte proporcional de aguinaldo y vacaciones?",
+            answer:
+              "El aguinaldo proporcional toma el mínimo de 15 días por los días trabajados en el año calendario dividido entre los días del año (365 o 366 en bisiesto). Las vacaciones proporcionales usan los días de tu tabla de antigüedad por los días del ciclo actual entre 365, más 25% de prima vacacional.",
+          },
+          {
+            question: "¿Cuándo puede variar el monto frente a una estimación base?",
+            answer:
+              "Puede variar por comisiones o bonos variables, prestaciones superiores en contrato, descuentos de vacaciones ya disfrutadas, retenciones fiscales aplicables o conceptos adicionales en convenios de salida.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "como-calcular-liquidacion-por-despido":
+      return {
+        quickAnswer:
+          "Para calcular una liquidación por despido, separa primero los conceptos de finiquito (salario pendiente, aguinaldo y vacaciones proporcionales con prima) de los conceptos indemnizatorios: tres meses de salario (90 días), 20 días por cada año completo de servicio cuando apliquen y prima de antigüedad de 12 días por año topada a dos veces el salario mínimo vigente.",
+        faqs: [
+          {
+            question: "¿Qué incluye una estimación completa de liquidación por despido?",
+            answer:
+              "Incluye los conceptos proporcionales de finiquito más los posibles conceptos de liquidación: indemnización constitucional de 90 días, 20 días por año completo de servicio según el caso y prima de antigüedad de 12 días por año.",
+          },
+          {
+            question: "¿Cómo se aplica el tope de la prima de antigüedad en 2026?",
+            answer:
+              "La prima de antigüedad se calcula con 12 días por año de servicio usando tu salario diario, con un tope máximo equivalente a dos veces el salario mínimo vigente ($630.08 MXN diarios en zona general y $881.74 MXN en zona libre de frontera norte en 2026).",
+          },
+          {
+            question: "¿La calculadora decide qué conceptos corresponden a mi caso?",
+            answer:
+              "No. La calculadora suma los conceptos del desglose sin preguntar por la causa de separación ni excluir automáticamente los que no correspondan a tu situación; verifica qué conceptos aplican antes de tomar el total como referencia.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "liquidacion-por-despido-injustificado":
+      return {
+        quickAnswer:
+          "En un despido injustificado, además de tus prestaciones pendientes de finiquito (salario, aguinaldo, vacaciones y prima vacacional), se revisan la indemnización constitucional de tres meses de salario, la prima de antigüedad de 12 días por año (topada a 2 salarios mínimos) y, según el supuesto legal, 20 días por año.",
+        faqs: [
+          {
+            question: "¿Cuál es la diferencia entre finiquito y liquidación por despido?",
+            answer:
+              "El finiquito cubre prestaciones ya devengadas y proporcionales que corresponden incluso en renuncia. La liquidación agrega conceptos indemnizatorios cuando la separación ocurre sin causa justificada o mediante convenio que los contemple.",
+          },
+          {
+            question: "¿Qué hago si me despiden y me piden firmar renuncia?",
+            answer:
+              "No firmes una carta de renuncia si no es voluntaria. Pide copia de cualquier documento, conserva mensajes o avisos de separación, solicita el desglose por escrito y busca orientación en PROFEDET o el centro de conciliación.",
+          },
+          {
+            question: "¿Se incluyen salarios caídos en la calculadora del sitio?",
+            answer:
+              "No. La calculadora del sitio ofrece una estimación educativa de indemnización base y prestaciones proporcionales; conceptos procesales como salarios caídos dependen de cada caso o resolución laboral.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "aguinaldo-proporcional-renuncia":
+      return {
+        quickAnswer:
+          "Si renuncias antes de diciembre, tienes derecho al aguinaldo proporcional por los días trabajados durante el año. Con la base mínima de 15 días de la LFT, se calcula multiplicando tu salario diario por 15, por los días trabajados en el año calendario y dividiendo entre los días del año.",
+        faqs: [
+          {
+            question: "¿Pierdo el aguinaldo si renuncio voluntariamente antes de diciembre?",
+            answer:
+              "No. La Ley Federal del Trabajo reconoce el pago proporcional del aguinaldo para quienes no completaron el año de servicios, sin importar que la terminación sea por renuncia voluntaria.",
+          },
+          {
+            question: "¿Desde qué fecha se cuentan los días para el aguinaldo proporcional?",
+            answer:
+              "Se cuentan desde el 1 de enero del año en curso o desde tu fecha de ingreso si entraste después del 1 de enero, hasta tu último día trabajado, inclusive.",
+          },
+          {
+            question: "¿Qué pasa si mi contrato otorga más de 15 días de aguinaldo?",
+            answer:
+              "La calculadora aplica el mínimo legal de 15 días. Si tu empresa ofrece 20 o 30 días, puedes multiplicar el resultado proporcional obtenido entre 15 y luego por los días de tu contrato.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "prima-vacacional-mexico":
+      return {
+        quickAnswer:
+          "La prima vacacional mínima en México es del 25% adicional sobre el salario correspondiente a los días de vacaciones. Se paga tanto al disfrutar tus días de descanso como de forma proporcional dentro del finiquito cuando termina la relación laboral.",
+        faqs: [
+          {
+            question: "¿Cómo se calcula la prima vacacional del 25%?",
+            answer:
+              "Primero calcula el monto de tus días de vacaciones (días de vacaciones × salario diario) y luego multiplica ese importe por 0.25. Por ejemplo, sobre $4,000 MXN de vacaciones, la prima mínima es de $1,000 MXN.",
+          },
+          {
+            question: "¿La prima vacacional sustituye el pago de los días de vacaciones?",
+            answer:
+              "No. Los días de vacaciones se pagan con tu salario ordinario y la prima vacacional es un pago adicional equivalente al menos al 25% de ese monto.",
+          },
+          {
+            question: "¿Dónde aparece la prima vacacional en un finiquito?",
+            answer:
+              "Debe mostrarse como un renglón separado junto a las vacaciones proporcionales o no disfrutadas. Si te entregan un total global sin desglose, pide que separen ambos conceptos.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "salario-diario-integrado-ejemplo":
+      return {
+        quickAnswer:
+          "Con las prestaciones mínimas de ley en el primer año (15 días de aguinaldo y 12 días de vacaciones con 25% de prima vacacional), el factor de integración aproximado es de 1.049315. Para un salario diario bruto de $500 MXN, el Salario Diario Integrado (SDI) estimado es de $524.66 MXN.",
+        faqs: [
+          {
+            question: "¿Qué prestaciones mínimas incluye la calculadora de SDI?",
+            answer:
+              "La calculadora integra únicamente el salario diario base junto con el mínimo legal de 15 días de aguinaldo y los días de vacaciones según antigüedad con 25% de prima vacacional; no incluye bonos ni comisiones variables.",
+          },
+          {
+            question: "¿La calculadora muestra en pantalla el factor de integración?",
+            answer:
+              "No. La herramienta muestra directamente el Salario Diario Integrado estimado en pesos (por ejemplo, $524.66 MXN para $500 MXN diarios con 1 año completo), mientras que los factores de referencia sirven solo como guía ilustrativa.",
+          },
+          {
+            question: "¿Por qué cambia el SDI según los años de antigüedad?",
+            answer:
+              "Porque al aumentar los años completos de servicio suben los días de vacaciones de la tabla vigente (de 12 días en el año 1 a 14 en el año 2, etc.), lo que eleva ligeramente la proporción diaria de la prima vacacional.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "cuanto-me-toca-de-finiquito":
+      return {
+        quickAnswer:
+          "No existe una cifra fija de finiquito: depende de tu salario diario, fechas de ingreso y salida, días trabajados pendientes de pago y vacaciones no disfrutadas. Para conocer tu referencia bruta, suma salario pendiente, aguinaldo proporcional, vacaciones proporcionales y 25% de prima vacacional.",
+        faqs: [
+          {
+            question: "¿Cómo saber si la oferta de finiquito de mi empresa es correcta?",
+            answer:
+              "Pide el desglose por escrito de cada concepto y verifica qué salario diario y fechas usó la empresa. Luego compáralo renglón por renglón contra tu estimación en la calculadora.",
+          },
+          {
+            question: "¿Por qué dos personas con el mismo sueldo reciben distinto finiquito?",
+            answer:
+              "Porque el cálculo proporcional depende de la fecha de ingreso, la fecha de salida, los días de nómina pendientes, las vacaciones ya disfrutadas en el ciclo y si existen prestaciones superiores.",
+          },
+          {
+            question: "¿El finiquito incluye prima de antigüedad al renunciar?",
+            answer:
+              "En renuncia voluntaria, la prima de antigüedad de 12 días por año suele revisarse cuando se cumplen 15 años o más de servicio, conforme a la orientación general de la LFT y PROFEDET.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "finiquito-si-trabaje-6-meses":
+      return {
+        quickAnswer:
+          "Aunque hayas trabajado seis meses, sí te corresponde finiquito con prestaciones proporcionales: salario pendiente de los días trabajados, aguinaldo proporcional (sobre la base mínima de 15 días al año), vacaciones proporcionales (sobre los 12 días del primer año) y 25% de prima vacacional.",
+        faqs: [
+          {
+            question: "¿Necesito cumplir un año trabajado para recibir aguinaldo y vacaciones en mi finiquito?",
+            answer:
+              "No. Tanto el aguinaldo como las vacaciones y su prima vacacional se generan de manera proporcional desde los primeros días trabajados y deben revisarse en el finiquito aunque no hayas cumplido el año.",
+          },
+          {
+            question: "¿Debo calcular mi finiquito con «6 meses» exactos o con fechas reales?",
+            answer:
+              "Usa siempre tu fecha exacta de ingreso y tu último día trabajado. En relaciones de pocos meses, una diferencia de algunos días cambia tanto el proporcional de aguinaldo como el de vacaciones.",
+          },
+          {
+            question: "¿Me toca liquidación si salgo a los 6 meses?",
+            answer:
+              "Si saliste por renuncia voluntaria, corresponde finiquito con prestaciones proporcionales. Si fue despido injustificado, además del finiquito se revisan los conceptos de indemnización correspondientes.",
           },
           ...commonFaq,
         ],
