@@ -56,4 +56,34 @@ describe("spanish public copy", () => {
     expect(unpaid?.sections.some((section) => section.body.includes("indique"))).toBe(true);
     expect(JSON.stringify(unpaid)).not.toContain("indiqué");
   });
+
+  it("fixes remaining Spanish accent typos and deepens core high-intent guides", () => {
+    expect(getPageBySlug("finiquito-si-trabaje-6-meses")?.h1).toBe("Finiquito si trabajé 6 meses en México");
+    expect(getPageBySlug("cuanto-me-toca-de-finiquito")?.description).toContain("cuánto");
+    expect(getPageBySlug("privacy-policy")?.description).toContain("analítica");
+    expect(getPageBySlug("privacy-policy")?.sections[1]?.title).toBe("Analítica y publicidad");
+    expect(getPageBySlug("finiquito-por-renuncia-mexico")?.sections[0]?.body).toContain("Cuando renuncias");
+    expect(getPageBySlug("me-pueden-obligar-a-firmar-renuncia")?.sections[1]?.body).toContain("comunicó");
+    expect(getPageBySlug("que-pasa-si-no-me-pagan-finiquito")?.faqs?.[2]?.answer).toContain("omitió algún concepto");
+    expect(getPageBySlug("diferencia-finiquito-liquidacion")?.faqs?.[1]?.answer).toContain("qué parte");
+    expect(getPageBySlug("calculadora-finiquito-puebla")?.faqs?.[2]?.answer).toContain("por sí sola");
+
+    const deepenedSlugs = [
+      "vacaciones-proporcionales-mexico",
+      "vacaciones-si-renuncio",
+      "como-calcular-finiquito-mexico",
+      "como-calcular-liquidacion-por-despido",
+      "liquidacion-por-despido-injustificado",
+      "aguinaldo-proporcional-renuncia",
+      "prima-vacacional-mexico",
+      "salario-diario-integrado-ejemplo",
+      "cuanto-me-toca-de-finiquito",
+      "finiquito-si-trabaje-6-meses",
+    ];
+    for (const slug of deepenedSlugs) {
+      const page = getPageBySlug(slug);
+      expect(page?.quickAnswer, `${slug} quickAnswer`).toBeTruthy();
+      expect(page?.faqs?.length, `${slug} faqs`).toBe(5);
+    }
+  });
 });
