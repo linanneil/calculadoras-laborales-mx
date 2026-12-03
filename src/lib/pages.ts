@@ -910,7 +910,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Qué son días pendientes",
       body:
-        "Son días ya trabajados que todavia no se pagaron en nómina. No deben confundirse con vacaciones, aguinaldo ni indemnizaciones.",
+        "Son días ya trabajados que todavía no se pagaron en nómina. No deben confundirse con vacaciones, aguinaldo ni indemnizaciones.",
     },
     {
       title: "Cómo contarlos",
@@ -937,7 +937,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Antes de firmar",
       body:
-        "Lee si el documento contiene renuncia, conformidad total o liberación de reclamaciones. Si no entiendes una clausula, pide tiempo para revisarla.",
+        "Lee si el documento contiene renuncia, conformidad total o liberación de reclamaciones. Si no entiendes una cláusula, pide tiempo para revisarla.",
     },
   ],
   "finiquito-trabajador-confianza": [
@@ -966,7 +966,7 @@ function getArticleSections(slug: string): PageSection[] {
     {
       title: "Ciclos anteriores",
       body:
-        "La calculadora estima el ciclo actual. Si tienes vacaciones acumuladas de ciclos anteriores, agregalas con soporte documental.",
+        "La calculadora estima el ciclo actual. Si tienes vacaciones acumuladas de ciclos anteriores, agrégalas con soporte documental.",
     },
     {
       title: "Registro de vacaciones",
@@ -1787,6 +1787,236 @@ function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" 
             question: "¿Me toca liquidación si salgo a los 6 meses?",
             answer:
               "Si saliste por renuncia voluntaria, corresponde finiquito con prestaciones proporcionales. Si fue despido injustificado, además del finiquito se revisan los conceptos de indemnización correspondientes.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "prima-antiguedad-finiquito-liquidacion":
+      return {
+        quickAnswer:
+          "La prima de antigüedad se estima con 12 días de salario por cada año completo de servicio, usando como base tu salario diario con un tope equivalente a dos veces el salario mínimo vigente ($630.08 MXN diarios en zona general y $881.74 MXN en frontera norte en 2026). Puede revisarse en liquidaciones por despido y, según orientación de PROFEDET, en renuncias con 15 años o más de servicio.",
+        faqs: [
+          {
+            question: "¿Cómo se aplica el tope de dos salarios mínimos en la prima de antigüedad?",
+            answer:
+              "Si tu salario diario es mayor al doble del salario mínimo vigente, la calculadora toma el doble del mínimo como salario base para multiplicar por 12 días y por los años completos de antigüedad.",
+          },
+          {
+            question: "¿Cuándo corresponde prima de antigüedad si renuncio voluntariamente?",
+            answer:
+              "De acuerdo con la orientación pública de PROFEDET, en renuncia voluntaria suele revisarse cuando la persona trabajadora cumple 15 años o más de servicio.",
+          },
+          {
+            question: "¿La prima de antigüedad sustituye al finiquito o a los tres meses de liquidación?",
+            answer:
+              "No. Es un concepto independiente que debe desglosarse aparte de salarios pendientes, aguinaldo, vacaciones proporcionales y la indemnización constitucional de 90 días cuando aplique.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "liquidacion-tres-meses-salario":
+      return {
+        quickAnswer:
+          "Los tres meses de salario corresponden a 90 días de salario usados como referencia de indemnización constitucional en escenarios de despido injustificado. Este concepto es adicional al finiquito de prestaciones pendientes y debe aparecer separado de 20 días por año y prima de antigüedad.",
+        faqs: [
+          {
+            question: "¿Cómo calcula la herramienta los tres meses de salario en una liquidación?",
+            answer:
+              "La calculadora multiplica tu salario diario por 90 días para mostrar una estimación bruta de la indemnización constitucional, separada de los demás renglones del desglose.",
+          },
+          {
+            question: "¿Si recibo tres meses de indemnización también me corresponden vacaciones y aguinaldo?",
+            answer:
+              "Sí. Los salarios pendientes, aguinaldo proporcional, vacaciones proporcionales y prima vacacional forman parte del finiquito por prestaciones ya devengadas y se revisan aparte de los tres meses.",
+          },
+          {
+            question: "¿Corresponden los tres meses de salario si firmé una renuncia voluntaria?",
+            answer:
+              "En una renuncia voluntaria normalmente solo se revisa finiquito, no indemnización constitucional. Si firmaste bajo presión tras un despido o existe convenio, busca orientación antes de aceptar.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "veinte-dias-por-ano-liquidacion":
+      return {
+        quickAnswer:
+          "El concepto de 20 días por año se estima multiplicando 20 días de salario por cada año completo de servicio trabajado. En una propuesta de liquidación debe mostrarse separado del finiquito, de los 90 días constitucionales y de la prima de antigüedad, ya que su procedencia depende de cada caso o acuerdo.",
+        faqs: [
+          {
+            question: "¿Cómo estima la calculadora los 20 días por año?",
+            answer:
+              "Toma tus años completos de antigüedad entre la fecha de ingreso y la fecha de salida, y multiplica esos años por 20 días y por tu salario diario bruto en el renglón correspondiente.",
+          },
+          {
+            question: "¿Los 20 días por año aplican automáticamente en cualquier despido o renuncia?",
+            answer:
+              "No en todos los casos. La calculadora muestra el renglón de forma educativa dentro del desglose, pero no decide qué conceptos proceden legalmente según tu causa de separación o convenio.",
+          },
+          {
+            question: "¿Por qué conviene pedir este concepto desglosado en el recibo?",
+            answer:
+              "Separar los 20 días por año evita que la empresa mezcle indemnizaciones con prestaciones pendientes del finiquito y permite verificar qué años completos tomó como base.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "isr-finiquito-mexico":
+      return {
+        quickAnswer:
+          "Las calculadoras del sitio muestran estimaciones brutas en pesos mexicanos y no calculan retenciones exactas de ISR. El tratamiento fiscal de un finiquito o liquidación cambia según cada concepto, sus exenciones aplicables y la forma de pago, por lo que conviene pedir un recibo de nómina con percepciones gravadas, exentas y retenciones desglosadas.",
+        faqs: [
+          {
+            question: "¿Por qué las calculadoras no descuentan ISR automáticamente?",
+            answer:
+              "Porque el cálculo fiscal depende de tablas vigentes, ingresos del periodo, partes exentas y conceptos específicos del recibo final. Mostrar importes brutos permite revisar primero que las prestaciones base estén completas.",
+          },
+          {
+            question: "¿Qué debe mostrar mi recibo sobre el ISR del finiquito?",
+            answer:
+              "Debe separar cada percepción (salario pendiente, aguinaldo, vacaciones, prima vacacional o indemnización) e indicar qué importe es gravado, qué parte está exenta y cuánto se retuvo de ISR.",
+          },
+          {
+            question: "¿Cómo uso la estimación bruta para revisar un pago neto?",
+            answer:
+              "Primero compara concepto por concepto tu estimación bruta contra las percepciones antes de impuestos del recibo; después revisa las retenciones de ISR con nómina, contador o recursos humanos.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "checklist-antes-firmar-finiquito":
+      return {
+        quickAnswer:
+          "Antes de firmar un finiquito, reúne contrato, recibos de nómina y control de vacaciones; confirma por separado salario pendiente, aguinaldo proporcional, vacaciones y prima vacacional; y evita firmar hojas en blanco, fechas alteradas o renuncias que no correspondan a tu salida.",
+        faqs: [
+          {
+            question: "¿Qué cuatro documentos conviene reunir antes de revisar un finiquito?",
+            answer:
+              "Contrato laboral, últimos recibos de nómina, historial o solicitudes de vacaciones y cualquier aviso o mensaje que acredite tu fecha de ingreso y tu último día trabajado.",
+          },
+          {
+            question: "¿Qué conceptos básicos deben aparecer desglosados en el pago?",
+            answer:
+              "Salario pendiente por días trabajados no pagados, aguinaldo proporcional, vacaciones proporcionales o no disfrutadas y prima vacacional mínima del 25%, además de prima de antigüedad o variables cuando correspondan.",
+          },
+          {
+            question: "¿Qué hago si me piden firmar sin entregar desglose o sin copia?",
+            answer:
+              "Pide tiempo para leer con calma, solicita el desglose por escrito y una copia del documento. Si hay presión para firmar o una diferencia importante, busca orientación en PROFEDET antes de aceptar.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "recibo-finiquito-que-debe-incluir":
+      return {
+        quickAnswer:
+          "Un recibo de finiquito claro debe incluir tus datos laborales (nombre, puesto, fecha de ingreso, último día trabajado, salario diario y motivo de salida) y el desglose separado de salario pendiente, aguinaldo proporcional, vacaciones, prima vacacional y retenciones.",
+        faqs: [
+          {
+            question: "¿Qué datos de identificación debo revisar primero en un recibo de finiquito?",
+            answer:
+              "Verifica que tu nombre, fecha de ingreso, fecha de salida, salario diario base y causa de terminación coincidan exactamente con tu relación laboral, ya que cualquier error altera los días proporcionales.",
+          },
+          {
+            question: "¿Basta con que el recibo muestre un solo monto total de finiquito?",
+            answer:
+              "No es recomendable. Un total global sin desglose impide saber si te pagaron días pendientes de nómina, aguinaldo proporcional, vacaciones y prima vacacional completos o si faltó algún concepto.",
+          },
+          {
+            question: "¿Qué cláusulas debo leer con cuidado antes de firmar?",
+            answer:
+              "Revisa si el texto incluye manifestación de renuncia, conformidad total o liberación amplia de reclamaciones. Si una cláusula no refleja cómo ocurrió la salida o el pago no coincide, pide aclaración antes de firmar.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "aguinaldo-por-dias-trabajados":
+      return {
+        quickAnswer:
+          "El aguinaldo por días trabajados se estima multiplicando tu salario diario bruto por los días de aguinaldo (mínimo 15 días según la LFT), multiplicando por los días trabajados dentro del año calendario y dividiendo entre los días del año (365 o 366 si es bisiesto).",
+        faqs: [
+          {
+            question: "¿Desde qué día se cuentan los días trabajados para el aguinaldo?",
+            answer:
+              "Si ingresaste antes del 1 de enero del año en curso, se cuentan desde el 1 de enero hasta tu fecha de salida; si entraste después, se cuentan desde tu fecha de ingreso inclusive.",
+          },
+          {
+            question: "¿Puedo usar meses aproximados en lugar de días exactos?",
+            answer:
+              "Conviene usar días calendario exactos entre tu fecha de inicio en el año y la fecha de salida, ya que tomar meses cerrados puede dejar fuera días trabajados al principio o al final de la relación.",
+          },
+          {
+            question: "¿Cómo ajusto el cálculo si mi empresa da 20 o 30 días de aguinaldo?",
+            answer:
+              "La calculadora fija el mínimo legal de 15 días y muestra un importe bruto. Si tu contrato otorga más días, divide el resultado obtenido entre 15 y multiplícalo por los días pactados en tu contrato.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "prima-vacacional-en-finiquito":
+      return {
+        quickAnswer:
+          "En el finiquito, la prima vacacional corresponde al menos al 25% adicional sobre el monto de tus vacaciones proporcionales o pendientes no disfrutadas. Por ejemplo, si tus vacaciones equivalen a $2,000 MXN, la prima vacacional mínima es de $500 MXN.",
+        faqs: [
+          {
+            question: "¿La prima vacacional se calcula sobre todo el finiquito o solo sobre vacaciones?",
+            answer:
+              "Se calcula únicamente sobre el importe de los días de vacaciones (proporcionales o pendientes no disfrutados), nunca sobre salarios pendientes ni aguinaldo.",
+          },
+          {
+            question: "¿Cómo aparece la prima vacacional en la calculadora de finiquito?",
+            answer:
+              "La herramienta suma vacaciones proporcionales del ciclo actual más el 25% de prima vacacional mínima en el renglón de vacaciones y prima vacacional. Para ver ambos importes separados, puedes usar también la calculadora de vacaciones.",
+          },
+          {
+            question: "¿Qué pasa si mi contrato establece una prima vacacional mayor al 25%?",
+            answer:
+              "Si tu contrato o política interna otorga 30%, 50% u otro porcentaje superior, debes sustituir el 25% por ese porcentaje sobre el monto de vacaciones para revisar la oferta de tu empresa.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "vacaciones-no-disfrutadas-finiquito":
+      return {
+        quickAnswer:
+          "Las vacaciones generadas y no disfrutadas al terminar la relación laboral deben revisarse en el finiquito junto con su prima vacacional mínima del 25%. La calculadora estima las vacaciones proporcionales del ciclo actual; si tienes días acumulados de ciclos anteriores, agrégalos por separado con tus comprobantes.",
+        faqs: [
+          {
+            question: "¿La calculadora incluye vacaciones pendientes de años anteriores?",
+            answer:
+              "No. La herramienta estima únicamente la parte proporcional del ciclo de servicio en curso y no descuenta días ya tomados ni suma saldos acumulados de ciclos previos.",
+          },
+          {
+            question: "¿Las vacaciones no disfrutadas también llevan prima vacacional?",
+            answer:
+              "Sí. Al revisarse en el finiquito, sobre el importe de los días de vacaciones pendientes corresponde también la prima vacacional mínima del 25% o el porcentaje superior pactado en tu contrato.",
+          },
+          {
+            question: "¿Qué documentos ayudan a comprobar días de vacaciones pendientes?",
+            answer:
+              "Conserva recibos de nómina donde aparezca el pago de prima vacacional, solicitudes aprobadas, correos o reportes internos de saldo de vacaciones para evitar descuentos no autorizados.",
+          },
+          ...commonFaq,
+        ],
+      };
+    case "salario-pendiente-finiquito":
+      return {
+        quickAnswer:
+          "El salario pendiente en el finiquito corresponde a los días ya trabajados entre tu último periodo de nómina pagado y tu último día trabajado. Se calcula multiplicando esos días pendientes por tu salario diario bruto y debe aparecer separado de aguinaldo, vacaciones e indemnizaciones.",
+        faqs: [
+          {
+            question: "¿Cómo capturo el salario pendiente en la calculadora de finiquito?",
+            answer:
+              "Cuenta los días transcurridos después de tu último recibo pagado hasta tu último día trabajado e ingrésalos en el campo «Días pendientes de pago». La herramienta los multiplica por tu salario diario bruto.",
+          },
+          {
+            question: "¿El salario pendiente puede pagarse como parte de las vacaciones o aguinaldo?",
+            answer:
+              "No. Son días ordinarios ya laborados que la empresa aún te debe; deben sumarse aparte del aguinaldo proporcional, las vacaciones proporcionales y la prima vacacional.",
+          },
+          {
+            question: "¿Qué reviso si la empresa dice que ya cubrió esos días?",
+            answer:
+              "Pide el comprobante o recibo de nómina del último periodo pagado y confirma qué fechas abarca. Comparar la fecha de corte de nómina con tu último día trabajado aclara cuántos días faltan por pagar.",
           },
           ...commonFaq,
         ],

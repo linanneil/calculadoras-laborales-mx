@@ -86,4 +86,28 @@ describe("spanish public copy", () => {
       expect(page?.faqs?.length, `${slug} faqs`).toBe(5);
     }
   });
+
+  it("fixes concept-guide accent typos and deepens 10 concept guides", () => {
+    expect(getPageBySlug("salario-pendiente-finiquito")?.sections[0]?.body).toContain("todavía");
+    expect(getPageBySlug("recibo-finiquito-que-debe-incluir")?.sections[2]?.body).toContain("cláusula");
+    expect(getPageBySlug("vacaciones-no-disfrutadas-finiquito")?.sections[1]?.body).toContain("agrégalas");
+
+    const conceptSlugs = [
+      "prima-antiguedad-finiquito-liquidacion",
+      "liquidacion-tres-meses-salario",
+      "veinte-dias-por-ano-liquidacion",
+      "isr-finiquito-mexico",
+      "checklist-antes-firmar-finiquito",
+      "recibo-finiquito-que-debe-incluir",
+      "aguinaldo-por-dias-trabajados",
+      "prima-vacacional-en-finiquito",
+      "vacaciones-no-disfrutadas-finiquito",
+      "salario-pendiente-finiquito",
+    ];
+    for (const slug of conceptSlugs) {
+      const page = getPageBySlug(slug);
+      expect(page?.quickAnswer, `${slug} quickAnswer`).toBeTruthy();
+      expect(page?.faqs?.length, `${slug} faqs`).toBe(5);
+    }
+  });
 });
