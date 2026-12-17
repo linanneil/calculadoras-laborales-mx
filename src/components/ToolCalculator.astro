@@ -1,6 +1,6 @@
 ---
 import type { ToolKind } from "../lib/pages";
-import { GENERAL_MINIMUM_WAGE_2026 } from "../lib/labor";
+import { getMinimumWageForDate } from "../lib/labor";
 
 type Props = {
   tool: ToolKind;
@@ -8,6 +8,7 @@ type Props = {
 
 const { tool } = Astro.props;
 const today = "2026-06-15";
+const initialMinimumWage = getMinimumWageForDate(today, "general");
 ---
 
 <section class="tool-panel" data-tool={tool}>
@@ -36,10 +37,23 @@ const today = "2026-06-15";
       </label>
     )}
     {tool === "liquidacion" && (
-      <label>
-        Salario mínimo diario usado para tope
-        <span class="input-shell"><i class="ri-scales-3-line" aria-hidden="true"></i><input name="minimumWage" type="number" min="1" step="0.01" value={GENERAL_MINIMUM_WAGE_2026} inputmode="decimal" /></span>
-      </label>
+      <>
+        <label>
+          Zona de salario mínimo
+          <span class="input-shell">
+            <i class="ri-map-pin-line" aria-hidden="true"></i>
+            <select name="minimumWageZone">
+              <option value="general" selected>Resto del país (General)</option>
+              <option value="zlfn">Zona Libre de la Frontera Norte (ZLFN)</option>
+            </select>
+          </span>
+        </label>
+        <label>
+          Salario mínimo diario usado para tope
+          <span class="input-shell"><i class="ri-scales-3-line" aria-hidden="true"></i><input name="minimumWage" type="number" min="1" step="0.01" value={initialMinimumWage.toFixed(2)} inputmode="decimal" aria-describedby="min-wage-note" /></span>
+        </label>
+        <p id="min-wage-note" class="muted field-note" data-min-wage-note>Se completa automáticamente según la fecha de salida y la zona (2026 o 2027). Puedes editarlo manualmente.</p>
+      </>
     )}
     {tool === "sdi" && (
       <>
@@ -69,6 +83,9 @@ const today = "2026-06-15";
     calculateIntegratedDailySalary,
     calculateLiquidation,
     calculateVacations,
+    getMinimumWageForDate,
+    minimumWageYearForDate,
+    type MinimumWageZone,
   } from "../lib/labor";
   import { formatMxn } from "../lib/site";
 
@@ -82,6 +99,62 @@ const today = "2026-06-15";
     if (!form || !result) return;
 
     let lastSummary = "";
+    const endDateInput = form.querySelector<HTMLInputElement>('input[name="endDate"]');
+    const zoneSelect = form.querySelector<HTMLSelectElement>('select[name="minimumWageZone"]');
+    const minWageInput = form.querySelector<HTMLInputElement>('input[name="minimumWage"]');
+    const minWageNote = form.querySelector<HTMLElement>("[data-min-wage-note]");
+    let minimumWageManuallyEdited = false;
+
+    const currentZone = (): MinimumWageZone =>
+      zoneSelect?.value === "zlfn" ? "zlfn" : "general";
+
+    const updateMinimumWageNote = () => {
+      if (!minWageNote || !endDateInput) return;
+      const zone = currentZone();
+      const year = minimumWageYearForDate(endDateInput.value);
+      const autoWage = getMinimumWageForDate(endDateInput.value, zone);
+      const zoneLabel = zone === "zlfn" ? "ZLFN" : "Resto del país";
+      if (minimumWageManuallyEdited) {
+        minWageNote.textContent = `Valor editado manualmente. Referencia oficial ${year} (${zoneLabel}): ${formatMxn(autoWage)}/día (cambia la zona para restablecer).`;
+      } else {
+        minWageNote.textContent = `Tarifa automática CONASAMI ${year} (${zoneLabel}): ${formatMxn(autoWage)}/día según tu fecha de salida. Puedes editarlo manualmente.`;
+      }
+    };
+
+    const syncMinimumWage = () => {
+      if (!minWageInput || !endDateInput) return;
+      const autoWage = getMinimumWageForDate(endDateInput.value, currentZone());
+      minWageInput.value = autoWage.toFixed(2);
+      updateMinimumWageNote();
+    };
+
+    if (panel.dataset.tool === "liquidacion" && endDateInput && minWageInput) {
+      updateMinimumWageNote();
+
+      const handleDateChange = () => {
+        if (!minimumWageManuallyEdited) {
+          syncMinimumWage();
+        } else {
+          updateMinimumWageNote();
+        }
+      };
+
+      endDateInput.addEventListener("input", handleDateChange);
+      endDateInput.addEventListener("change", handleDateChange);
+
+      zoneSelect?.addEventListener("change", () => {
+        minimumWageManuallyEdited = false;
+        syncMinimumWage();
+      });
+
+      minWageInput.addEventListener("input", () => {
+        const raw = minWageInput.value.trim();
+        const autoWage = getMinimumWageForDate(endDateInput.value, currentZone());
+        const parsed = Number(raw);
+        minimumWageManuallyEdited = raw !== "" && (!Number.isFinite(parsed) || Math.abs(parsed - autoWage) > 0.001);
+        updateMinimumWageNote();
+      });
+    }
 
     const attachCopyHandler = () => {
       const copyBtn = result.querySelector<HTMLButtonElement>("[data-copy-breakdown]");
@@ -112,12 +185,21 @@ const today = "2026-06-15";
 
     const render = () => {
       const data = new FormData(form);
+      const endDate = String(data.get("endDate"));
+      const minimumWageZone: MinimumWageZone = data.get("minimumWageZone") === "zlfn" ? "zlfn" : "general";
+      const defaultMinimumWage = getMinimumWageForDate(endDate, minimumWageZone);
+      const rawMinimumWage = data.get("minimumWage");
+      const minimumWage =
+        rawMinimumWage !== null && String(rawMinimumWage).trim() !== ""
+          ? Number(rawMinimumWage)
+          : defaultMinimumWage;
       const input = {
         dailySalary: Number(data.get("dailySalary")),
         startDate: String(data.get("startDate")),
-        endDate: String(data.get("endDate")),
+        endDate,
         pendingSalaryDays: Number(data.get("pendingSalaryDays") ?? 0),
-        minimumWage: Number(data.get("minimumWage") ?? 315.04),
+        minimumWage,
+        minimumWageZone,
       };
       const tool = panel.dataset.tool;
       const heading = panel.querySelector(".tool-heading h2")?.textContent?.trim() || "Estimación laboral";
@@ -247,7 +329,8 @@ const today = "2026-06-15";
     font-size: 0.9rem;
   }
 
-  input {
+  input,
+  select {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -257,6 +340,12 @@ const today = "2026-06-15";
     font: inherit;
     background: transparent;
     outline: none;
+  }
+
+  .field-note {
+    margin: -8px 0 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 
   .input-shell {
