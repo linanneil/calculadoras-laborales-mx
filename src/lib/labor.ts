@@ -1,9 +1,12 @@
+export type MinimumWageZone = "general" | "zlfn";
+
 export type LaborInput = {
   dailySalary: number;
   startDate: string;
   endDate: string;
   pendingSalaryDays?: number;
   minimumWage?: number;
+  minimumWageZone?: MinimumWageZone;
 };
 
 export type BreakdownItem = {
@@ -20,6 +23,37 @@ export type LaborResult = {
 
 export const GENERAL_MINIMUM_WAGE_2026 = 315.04;
 export const BORDER_MINIMUM_WAGE_2026 = 440.87;
+export const GENERAL_MINIMUM_WAGE_2027 = 348.12;
+export const BORDER_MINIMUM_WAGE_2027 = 462.91;
+
+export const MINIMUM_WAGES_BY_YEAR = {
+  2026: {
+    general: GENERAL_MINIMUM_WAGE_2026,
+    zlfn: BORDER_MINIMUM_WAGE_2026,
+  },
+  2027: {
+    general: GENERAL_MINIMUM_WAGE_2027,
+    zlfn: BORDER_MINIMUM_WAGE_2027,
+  },
+} as const;
+
+export type MinimumWageYear = keyof typeof MINIMUM_WAGES_BY_YEAR;
+
+export function minimumWageYearForDate(endDate: string): MinimumWageYear {
+  const match = /^(\d{4})-\d{2}-\d{2}$/.exec(endDate.trim());
+  if (!match) return 2026;
+  const year = Number(match[1]);
+  return year >= 2027 ? 2027 : 2026;
+}
+
+export function getMinimumWageForDate(
+  endDate: string,
+  zone: MinimumWageZone = "general",
+): number {
+  const year = minimumWageYearForDate(endDate);
+  return MINIMUM_WAGES_BY_YEAR[year][zone];
+}
+
 export const AGUINALDO_DAYS = 15;
 export const VACATION_PREMIUM_RATE = 0.25;
 
@@ -115,7 +149,8 @@ export function calculateFiniquito(input: LaborInput): LaborResult {
 export function calculateLiquidation(input: LaborInput): LaborResult {
   const dailySalary = positiveNumber(input.dailySalary);
   const years = fullYearsWorked(input.startDate, input.endDate);
-  const minimumWage = positiveNumber(input.minimumWage ?? GENERAL_MINIMUM_WAGE_2026, GENERAL_MINIMUM_WAGE_2026);
+  const fallbackMinimumWage = getMinimumWageForDate(input.endDate, input.minimumWageZone ?? "general");
+  const minimumWage = positiveNumber(input.minimumWage ?? fallbackMinimumWage, fallbackMinimumWage);
   const seniorityBase = Math.min(dailySalary, minimumWage * 2);
   const constitutional = dailySalary * 90;
   const twentyDays = dailySalary * 20 * years;

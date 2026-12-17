@@ -114,10 +114,10 @@ export function liquidacionSections(): PageSection[] {
     ),
     section(
       "Prima de antigüedad",
-      `<p>La estimación usa 12 días por año y aplica un tope de dos salarios mínimos diarios para el salario base de antigüedad.</p>
+      `<p>La estimación usa 12 días por año y aplica un tope de dos salarios mínimos diarios para el salario base de antigüedad. La calculadora completa el salario mínimo automáticamente según la fecha de salida y la zona seleccionada, pero siempre puedes editar el campo manualmente.</p>
 <ul>
-  <li><strong>Tope general 2026:</strong> 2 × $315.04 = <strong>$630.08 diarios</strong>.</li>
-  <li><strong>Tope Zona Libre de la Frontera Norte (ZLFN) 2026:</strong> 2 × $440.87 = <strong>$881.74 diarios</strong> (puedes escribir <code>440.87</code> en el campo «Salario mínimo diario usado para tope»).</li>
+  <li><strong>Tope general 2026:</strong> 2 × $315.04 = <strong>$630.08 diarios</strong> · <strong>Tope ZLFN 2026:</strong> 2 × $440.87 = <strong>$881.74 diarios</strong>.</li>
+  <li><strong>Tope general 2027 (desde el 1 de enero de 2027):</strong> 2 × $348.12 = <strong>$696.24 diarios</strong> · <strong>Tope ZLFN 2027:</strong> 2 × $462.91 = <strong>$925.82 diarios</strong>.</li>
 </ul>
 <p>Si tu salario diario bruto es menor al tope, se usa tu salario diario real; si lo supera, la calculadora limita esta partida al doble del salario mínimo capturado.</p>`,
     ),
@@ -315,7 +315,7 @@ export const extraToolFaqs: Record<"finiquito" | "liquidacion" | "vacaciones" | 
   liquidacion: {
     question: "¿Por qué la prima de antigüedad se topa a dos salarios mínimos?",
     answer:
-      "La herramienta limita el salario base de la prima de antigüedad al doble del salario mínimo diario capturado ($630.08 con el mínimo general 2026 de $315.04, u $881.74 en Zona Libre de la Frontera Norte con $440.87). Si ganas menos que ese tope, usa tu salario diario real.",
+      "La herramienta limita el salario base de la prima de antigüedad al doble del salario mínimo diario capturado ($630.08 con el mínimo general 2026 de $315.04 u $881.74 en ZLFN con $440.87; y desde el 1 de enero de 2027, $696.24 en zona general con $348.12 o $925.82 en ZLFN con $462.91). El campo se rellena según la fecha de salida y la zona, y admite edición manual.",
   },
   vacaciones: {
     question: "¿La calculadora descuenta automáticamente los días de vacaciones que ya tomé?",
