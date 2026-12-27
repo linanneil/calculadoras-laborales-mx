@@ -1,13 +1,13 @@
 import type { APIRoute } from "astro";
 import { pages } from "../lib/pages";
-import { updatedIsoDate } from "../lib/site";
+import { RELEASE_UPDATED_ISO, updatedIsoDate } from "../lib/site";
 
 export const GET: APIRoute = ({ site }) => {
   const origin = site?.origin ?? "https://herramientaslaborales.com";
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const entries = [
-    { slug: "", lastmod: updatedIsoDate },
-    { slug: "guias", lastmod: updatedIsoDate },
+    { slug: "", lastmod: RELEASE_UPDATED_ISO },
+    { slug: "guias", lastmod: RELEASE_UPDATED_ISO },
     ...pages.map((page) => ({ slug: page.slug, lastmod: page.updatedIso ?? updatedIsoDate })),
   ];
   const urls = entries

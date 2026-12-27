@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { canonicalHomePath, indexHtmlRedirectScript } from "../src/lib/indexRedirect.mjs";
-import { getPageBySlug } from "../src/lib/pages";
+import { articlePages, getPageBySlug, guideGroups, pages, redirectPages } from "../src/lib/pages";
+import { buildStructuredData } from "../src/lib/seo";
 
 describe("homepage index.html canonicalization", () => {
   it("maps only the root index.html file to /", () => {
@@ -61,12 +62,12 @@ describe("spanish public copy", () => {
     expect(getPageBySlug("finiquito-si-trabaje-6-meses")?.h1).toBe("Finiquito si trabajé 6 meses en México");
     expect(getPageBySlug("cuanto-me-toca-de-finiquito")?.description).toContain("cuánto");
     expect(getPageBySlug("privacy-policy")?.description).toContain("analítica");
-    expect(getPageBySlug("privacy-policy")?.sections[1]?.title).toBe("Analítica y publicidad");
+    expect(getPageBySlug("privacy-policy")?.sections[1]?.title).toBe("Analítica");
+    expect(getPageBySlug("privacy-policy")?.sections[2]?.title).toBe("Publicidad y cookies de terceros");
     expect(getPageBySlug("finiquito-por-renuncia-mexico")?.sections[0]?.body).toContain("Cuando renuncias");
     expect(getPageBySlug("me-pueden-obligar-a-firmar-renuncia")?.sections[1]?.body).toContain("comunicó");
     expect(getPageBySlug("que-pasa-si-no-me-pagan-finiquito")?.faqs?.[2]?.answer).toContain("omitió algún concepto");
     expect(getPageBySlug("diferencia-finiquito-liquidacion")?.faqs?.[1]?.answer).toContain("qué parte");
-    expect(getPageBySlug("calculadora-finiquito-puebla")?.faqs?.[2]?.answer).toContain("por sí sola");
 
     const deepenedSlugs = [
       "vacaciones-proporcionales-mexico",
@@ -109,5 +110,66 @@ describe("spanish public copy", () => {
       expect(page?.quickAnswer, `${slug} quickAnswer`).toBeTruthy();
       expect(page?.faqs?.length, `${slug} faqs`).toBe(5);
     }
+  });
+
+  it("publishes updated trust pages, consolidates city/renuncia redirects, and refreshes only modified dates", () => {
+    const privacy = getPageBySlug("privacy-policy");
+    const about = getPageBySlug("about");
+    const contact = getPageBySlug("contact");
+
+    expect(privacy?.updatedIso).toBe("2026-12-27");
+    expect(privacy?.updatedDateNotice).toBe("Última actualización: 27 de diciembre de 2026");
+    expect(privacy?.sections[2]?.html).toContain("https://adssettings.google.com");
+    expect(privacy?.sections[2]?.html).toContain("https://www.aboutads.info");
+    expect(privacy?.sections[3]?.html).toContain('href="mailto:service@herramientaslaborales.com"');
+
+    expect(about?.updatedIso).toBe("2026-12-27");
+    expect(about?.sections[1]?.html).toContain('href="/metodologia/"');
+    expect(about?.sections[3]?.html).toContain('href="/privacy-policy/"');
+    expect(about?.sections[3]?.html).toContain('href="/metodologia/"');
+
+    expect(contact?.updatedIso).toBe("2026-12-27");
+    expect(contact?.introHtml).toContain('href="mailto:service@herramientaslaborales.com"');
+    expect(contact?.sections[0]?.html).toContain('href="/privacy-policy/"');
+    expect(contact?.sections[1]?.html).toContain('href="/about/"');
+    expect(contact?.sections[1]?.html).toContain('href="/privacy-policy/"');
+
+    expect(getPageBySlug("calculadora-liquidacion")?.updatedIso).toBeUndefined();
+    expect(getPageBySlug("terms")?.updatedIso).toBeUndefined();
+    expect(getPageBySlug("metodologia")?.updatedIso).toBeUndefined();
+    expect(getPageBySlug("calculadora-aguinaldo")?.updatedIso).toBe("2026-11-03");
+
+    expect(redirectPages).toHaveLength(8);
+    expect(redirectPages.filter((item) => item.targetSlug === "calculadora-finiquito")).toHaveLength(7);
+    expect(redirectPages.find((item) => item.slug === "finiquito-renuncia-voluntaria")?.targetSlug).toBe(
+      "finiquito-por-renuncia-mexico",
+    );
+    for (const redirect of redirectPages) {
+      expect(getPageBySlug(redirect.slug)).toBeUndefined();
+      expect(articlePages.some((item) => item.slug === redirect.slug)).toBe(false);
+      expect(guideGroups.some((group) => group.slugs.includes(redirect.slug))).toBe(false);
+    }
+
+    expect(guideGroups[3]?.title).toBe("Guías por salario y casos especiales");
+    expect(pages).toHaveLength(44);
+
+    const privacySchema = buildStructuredData({
+      title: privacy?.title ?? "",
+      description: privacy?.description ?? "",
+      canonical: "https://herramientaslaborales.com/privacy-policy/",
+      slug: "privacy-policy",
+      page: privacy,
+    });
+    expect(privacySchema.find((schema) => schema["@type"] === "WebPage")?.dateModified).toBe("2026-12-27");
+
+    const untouchedArticle = getPageBySlug("prima-vacacional-mexico");
+    const untouchedSchema = buildStructuredData({
+      title: untouchedArticle?.title ?? "",
+      description: untouchedArticle?.description ?? "",
+      canonical: "https://herramientaslaborales.com/prima-vacacional-mexico/",
+      slug: "prima-vacacional-mexico",
+      page: untouchedArticle,
+    });
+    expect(untouchedSchema.find((schema) => schema["@type"] === "Article")?.dateModified).toBe("2026-06-21");
   });
 });

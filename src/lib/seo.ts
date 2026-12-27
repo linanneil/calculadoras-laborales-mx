@@ -9,9 +9,11 @@ type SchemaInput = {
   canonical: string;
   slug: string;
   page?: SitePage;
+  updatedIso?: string;
 };
 
-export function buildStructuredData({ title, description, canonical, slug, page }: SchemaInput): JsonLd[] {
+export function buildStructuredData({ title, description, canonical, slug, page, updatedIso }: SchemaInput): JsonLd[] {
+  const effectiveUpdatedIso = updatedIso ?? page?.updatedIso ?? updatedIsoDate;
   const homeUrl = new URL("/", SITE.url).toString();
   const organization = publisherSchema();
   const schemas: JsonLd[] = [
@@ -47,7 +49,7 @@ export function buildStructuredData({ title, description, canonical, slug, page 
       isAccessibleForFree: true,
       description,
       publisher: { "@id": organization["@id"] },
-      dateModified: page.updatedIso ?? updatedIsoDate,
+      dateModified: effectiveUpdatedIso,
     });
   }
 
@@ -63,7 +65,20 @@ export function buildStructuredData({ title, description, canonical, slug, page 
       author: { "@id": organization["@id"] },
       publisher: { "@id": organization["@id"] },
       datePublished: updatedIsoDate,
-      dateModified: updatedIsoDate,
+      dateModified: effectiveUpdatedIso,
+    });
+  }
+
+  if (page?.kind === "legal" || slug === "guias" || slug === "") {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page?.h1 ?? title.replace(/\s+\|\s+Calculadoras Laborales MX$/, ""),
+      url: canonical,
+      inLanguage: SITE.locale,
+      description,
+      publisher: { "@id": organization["@id"] },
+      dateModified: effectiveUpdatedIso,
     });
   }
 

@@ -30,6 +30,8 @@ export const formatMxn = (value: number) =>
 
 export const updatedDate = "21 de junio de 2026";
 export const updatedIsoDate = "2026-06-21";
+export const RELEASE_UPDATED_DATE = "27 de diciembre de 2026";
+export const RELEASE_UPDATED_ISO = "2026-12-27";
 
 export const analytics = {
   gaMeasurementId: import.meta.env.PUBLIC_GA_MEASUREMENT_ID || "",

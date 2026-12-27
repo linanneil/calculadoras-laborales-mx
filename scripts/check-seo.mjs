@@ -1,14 +1,47 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const distDir = new URL("../dist/", import.meta.url).pathname;
+const distDir = fileURLToPath(new URL("../dist/", import.meta.url));
 const htmlFiles = walk(distDir).filter((file) => file.endsWith(".html"));
 const failures = [];
 const unaccented = /(?<![\p{L}\p{N}_-])(Mexico|liquidacion|Liquidacion|calculo|calculos|dias|ano|anos|informacion|antiguedad|indemnizacion|nomina|pagina|guia|guias)(?![\p{L}\p{N}_-])/gu;
 
+const redirectTargets = new Map([
+  ["calculadora-finiquito-cdmx/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["calculadora-finiquito-puebla/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["calculadora-finiquito-edomex/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["calculadora-finiquito-guadalajara/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["calculadora-finiquito-monterrey/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["calculadora-finiquito-tijuana/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["calculadora-finiquito-veracruz/index.html", "https://herramientaslaborales.com/calculadora-finiquito/"],
+  ["finiquito-renuncia-voluntaria/index.html", "https://herramientaslaborales.com/finiquito-por-renuncia-mexico/"],
+]);
+
+const blockedInternalPaths = [
+  ...[...redirectTargets.keys()].map((rel) => `/${rel.replace(/index\.html$/, "")}`),
+  "/contacto/",
+];
+
+const contentHtmlFiles = [];
+
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   const rel = relative(distDir, file);
+  const redirectTarget = redirectTargets.get(rel);
+
+  if (redirectTarget) {
+    check(rel, html.includes('<meta name="robots" content="noindex"'), "redirect stub missing noindex");
+    check(rel, html.includes(`<link rel="canonical" href="${redirectTarget}"`), `redirect stub canonical should be ${redirectTarget}`);
+    check(rel, html.includes(`<meta http-equiv="refresh" content="0; url=${redirectTarget}"`), `redirect stub meta refresh should point to ${redirectTarget}`);
+    check(rel, !html.includes("adsbygoogle.js"), "redirect stub should not include AdSense script");
+    check(rel, !html.includes("data-tool="), "redirect stub should not include calculator widget");
+    const broken = visibleText(html).match(unaccented);
+    check(rel, !broken, `missing Spanish accents: ${(broken ?? []).slice(0, 8).join(", ")}`);
+    continue;
+  }
+
+  contentHtmlFiles.push(file);
   check(rel, count(html, /<title>[^<]+<\/title>/g) === 1, "missing or duplicate title");
   check(rel, count(html, /<meta name="description" content="[^"]+"/g) === 1, "missing or duplicate meta description");
   check(rel, count(html, /<link rel="canonical" href="https:\/\/herramientaslaborales\.com\/[^"]*"/g) === 1, "missing or invalid canonical");
@@ -16,6 +49,10 @@ for (const file of htmlFiles) {
   check(rel, !html.includes("https://example.com"), "contains example.com");
   check(rel, !html.includes("linanneil.github.io"), "contains old GitHub Pages domain");
   check(rel, !html.includes('href="/index.html"') && !html.includes("href='/index.html'"), "links to /index.html");
+
+  for (const blocked of blockedInternalPaths) {
+    check(rel, !html.includes(`href="${blocked}"`) && !html.includes(`href='${blocked}'`), `links to redirected or invalid path ${blocked}`);
+  }
 
   for (const match of html.matchAll(/href="([^"]*calculadora-[^"]*)"/g)) {
     const path = match[1].split(/[?#]/)[0];
@@ -49,9 +86,13 @@ for (const word of ["México", "días", "año"]) {
 const sitemap = readFileSync(join(distDir, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 check("sitemap.xml", locs.length === new Set(locs).size, "duplicate sitemap URLs");
-check("sitemap.xml", locs.length === htmlFiles.length, `sitemap URL count ${locs.length} does not match HTML page count ${htmlFiles.length}`);
+check("sitemap.xml", locs.length === contentHtmlFiles.length, `sitemap URL count ${locs.length} does not match content HTML page count ${contentHtmlFiles.length}`);
 check("sitemap.xml", locs.every((loc) => loc.endsWith("/")), "sitemap URLs should use final trailing-slash URLs");
 check("sitemap.xml", count(sitemap, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) === locs.length, "missing lastmod entries");
+for (const rel of redirectTargets.keys()) {
+  const redirectUrl = `https://herramientaslaborales.com/${rel.replace(/index\.html$/, "")}`;
+  check("sitemap.xml", !locs.includes(redirectUrl), `sitemap must exclude redirected URL ${redirectUrl}`);
+}
 
 const robots = readFileSync(join(distDir, "robots.txt"), "utf8");
 check("robots.txt", robots.includes("Sitemap: https://herramientaslaborales.com/sitemap.xml"), "missing sitemap reference");
@@ -61,7 +102,7 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`SEO check passed for ${htmlFiles.length} HTML pages and ${locs.length} sitemap URLs.`);
+console.log(`SEO check passed for ${contentHtmlFiles.length} content HTML pages, ${redirectTargets.size} redirect stubs, and ${locs.length} sitemap URLs.`);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {

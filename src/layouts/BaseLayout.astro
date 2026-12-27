@@ -1,6 +1,6 @@
 ---
 import "remixicon/fonts/remixicon.css";
-import { analytics, pagePath, SITE, updatedDate, withBase } from "../lib/site";
+import { analytics, pagePath, SITE, updatedDate as defaultUpdatedDate, updatedIsoDate as defaultUpdatedIsoDate, withBase } from "../lib/site";
 import { legalPages, toolPages, type SitePage } from "../lib/pages";
 import { buildStructuredData } from "../lib/seo";
 import { indexHtmlRedirectScript } from "../lib/indexRedirect.mjs";
@@ -11,12 +11,27 @@ type Props = {
   slug?: string;
   faq?: { question: string; answer: string }[];
   page?: SitePage;
+  updatedDate?: string;
+  updatedIso?: string;
 };
 
-const { title, description, slug = "", faq = [], page } = Astro.props;
+const { title, description, slug = "", faq = [], page, updatedDate, updatedIso } = Astro.props;
+const effectiveUpdatedDate = updatedDate ?? page?.updatedDate ?? defaultUpdatedDate;
+const effectiveUpdatedIso = updatedIso ?? page?.updatedIso ?? defaultUpdatedIsoDate;
 const canonicalPath = pagePath(slug);
 const canonical = new URL(canonicalPath, Astro.site ?? SITE.url).toString();
-const structuredData = buildStructuredData({ title, description, canonical, slug, page });
+const structuredData = buildStructuredData({ title, description, canonical, slug, page, updatedIso: effectiveUpdatedIso });
+const footerLabels: Record<string, string> = {
+  about: "Acerca de",
+  contact: "Contacto",
+  "privacy-policy": "Política de privacidad",
+  metodologia: "Metodología de cálculo",
+};
+const priorityFooterSlugs = ["about", "contact", "privacy-policy", "metodologia"];
+const orderedFooterPages = [
+  ...priorityFooterSlugs.map((footerSlug) => legalPages.find((item) => item.slug === footerSlug)).filter((item): item is SitePage => Boolean(item)),
+  ...legalPages.filter((item) => !priorityFooterSlugs.includes(item.slug)),
+];
 /**
  * Cliente único de AdSense Auto ads. Se inyecta tal cual en el head compartido
  * para que el compilador no lo empaquete ni lo duplique.
@@ -92,10 +107,10 @@ const faqJson =
     <footer class="site-footer">
       <div>
         <strong>{SITE.name}</strong>
-        <p>Estimaciones laborales para México. Última actualización: {updatedDate}.</p>
+        <p>Estimaciones laborales para México. Última actualización: {effectiveUpdatedDate}.</p>
       </div>
       <nav aria-label="Páginas legales">
-        {legalPages.map((page) => <a href={pagePath(page.slug)}>{page.h1}</a>)}
+        {orderedFooterPages.map((item) => <a href={pagePath(item.slug)}>{footerLabels[item.slug] ?? item.h1}</a>)}
       </nav>
     </footer>
   </body>
