@@ -15,10 +15,18 @@ import {
   sdiSections,
   vacacionesSections,
 } from "./toolContent";
-import { pagePath } from "./site";
+import { pagePath, RELEASE_UPDATED_DATE, RELEASE_UPDATED_ISO } from "./site";
 
 export type PageKind = "tool" | "article" | "legal";
 export type ToolKind = "finiquito" | "liquidacion" | "aguinaldo" | "vacaciones" | "sdi";
+
+/** Página estática de redirección para rutas consolidadas en GitHub Pages. */
+export type RedirectPage = {
+  slug: string;
+  targetSlug: string;
+  title: string;
+  label: string;
+};
 
 /** Pregunta frecuente. `answer` alimenta el JSON-LD; `answerHtml` es el texto visible si hay enlace. */
 export type PageFaq = {
@@ -42,6 +50,8 @@ export type SitePage = {
   description: string;
   h1: string;
   intro: string;
+  /** HTML opcional para sustituir el párrafo de introducción. */
+  introHtml?: string;
   quickAnswer?: string;
   /** HTML de la respuesta rápida. El texto plano sigue en `quickAnswer`. */
   quickAnswerHtml?: string;
@@ -49,11 +59,54 @@ export type SitePage = {
   formulaCards?: { label: string; formula: string; note: string }[];
   faqs?: PageFaq[];
   sources?: { label: string; url: string }[];
+  /** Fecha visible de revisión de esta página, si difiere de la fecha global del sitio. */
+  updatedDate?: string;
+  /** Línea visible de actualización bajo el H1 (por ejemplo, en privacidad). */
+  updatedDateNotice?: string;
   /** Fecha ISO de revisión de esta página, si difiere de la fecha global del sitio. */
   updatedIso?: string;
   /** Sustituye el aviso genérico al pie del artículo. */
   disclaimer?: string;
 };
+
+const UPDATED_SLUGS = new Set([
+  "calculadora-finiquito",
+  "calculadora-sueldo-diario-integrado",
+  "calculadora-vacaciones",
+  "checklist-antes-firmar-finiquito",
+  "como-calcular-finiquito-mexico",
+  "finiquito-trabajador-confianza",
+  "isr-finiquito-mexico",
+  "que-pasa-si-no-me-pagan-finiquito",
+  "recibo-finiquito-que-debe-incluir",
+  "salario-diario-integrado-ejemplo",
+  "salario-pendiente-finiquito",
+  "about",
+  "contact",
+  "privacy-policy",
+]);
+
+export const redirectPages: RedirectPage[] = [
+  "calculadora-finiquito-cdmx",
+  "calculadora-finiquito-puebla",
+  "calculadora-finiquito-edomex",
+  "calculadora-finiquito-guadalajara",
+  "calculadora-finiquito-monterrey",
+  "calculadora-finiquito-tijuana",
+  "calculadora-finiquito-veracruz",
+].map((slug) => ({
+  slug,
+  targetSlug: "calculadora-finiquito",
+  title: "Redirección a Calculadora de finiquito | Calculadoras Laborales MX",
+  label: "Calculadora de finiquito 2026",
+})).concat([
+  {
+    slug: "finiquito-renuncia-voluntaria",
+    targetSlug: "finiquito-por-renuncia-mexico",
+    title: "Redirección a Finiquito por renuncia en México | Calculadoras Laborales MX",
+    label: "Finiquito por renuncia en México 2026",
+  },
+]);
 
 const officialSources = [
   {
@@ -176,6 +229,8 @@ export const pages: SitePage[] = [
     ],
     faqs: toolFaqs.finiquito,
     sources: officialSources,
+    updatedDate: RELEASE_UPDATED_DATE,
+    updatedIso: RELEASE_UPDATED_ISO,
   },
   {
     slug: "calculadora-liquidacion",
@@ -260,6 +315,8 @@ export const pages: SitePage[] = [
     ],
     faqs: toolFaqs.vacaciones,
     sources: officialSources,
+    updatedDate: RELEASE_UPDATED_DATE,
+    updatedIso: RELEASE_UPDATED_ISO,
   },
   {
     slug: "calculadora-sueldo-diario-integrado",
@@ -288,16 +345,11 @@ export const pages: SitePage[] = [
     ],
     faqs: toolFaqs.sdi,
     sources: officialSources,
+    updatedDate: RELEASE_UPDATED_DATE,
+    updatedIso: RELEASE_UPDATED_ISO,
   },
-  article("finiquito-renuncia-voluntaria", "Finiquito por renuncia voluntaria en México 2026", "Qué revisar cuando renuncias voluntariamente: salario pendiente, aguinaldo, vacaciones y prima vacacional."),
+  article("finiquito-por-renuncia-mexico", "Finiquito por renuncia en México 2026", "Qué conceptos revisar si renuncias en México: salario pendiente, aguinaldo, vacaciones y prima vacacional."),
   article("liquidacion-por-despido-injustificado", "Liquidación por despido injustificado en México", "Conceptos frecuentes en una separación por despido y diferencias frente al finiquito."),
-  article("calculadora-finiquito-cdmx", "Calculadora de finiquito CDMX 2026", "Guía para estimar finiquito en Ciudad de México usando reglas laborales federales.", "finiquito"),
-  article("calculadora-finiquito-puebla", "Calculadora de Finiquito en Puebla 2026", "¿Quieres una estimación de tu finiquito o liquidación en Puebla? Calcula proporcionales según la LFT 2026 de forma fácil, con notas y fuentes oficiales.", "finiquito"),
-  article("calculadora-finiquito-edomex", "Calculadora de finiquito Estado de México 2026", "Estimador de finiquito para trabajadores en Edomex con salario diario, fechas y prestaciones proporcionales.", "finiquito"),
-  article("calculadora-finiquito-guadalajara", "Calculadora de finiquito Guadalajara 2026", "Calcula una estimación de finiquito en Guadalajara con aguinaldo, vacaciones y prima vacacional proporcional.", "finiquito"),
-  article("calculadora-finiquito-monterrey", "Calculadora de finiquito Monterrey 2026", "Herramienta para estimar finiquito en Monterrey usando salario diario bruto y fechas de la relación laboral.", "finiquito"),
-  article("calculadora-finiquito-tijuana", "Calculadora de finiquito Tijuana 2026", "Guía y calculadora para estimar finiquito en Tijuana con desglose de prestaciones proporcionales.", "finiquito"),
-  article("calculadora-finiquito-veracruz", "Calculadora de finiquito Veracruz 2026", "Estimación orientativa de finiquito en Veracruz para revisar salario pendiente y prestaciones proporcionales.", "finiquito"),
   article("isr-finiquito-mexico", "ISR en finiquito: qué considerar en México", "Puntos básicos sobre impuestos en pagos laborales y por qué esta herramienta muestra estimaciones brutas."),
   article("vacaciones-proporcionales-mexico", "Vacaciones proporcionales en México 2026", "Tabla, fórmula y ejemplo para calcular vacaciones proporcionales y prima vacacional."),
   article("aguinaldo-proporcional-renuncia", "Aguinaldo proporcional por renuncia", "Cómo estimar aguinaldo cuando la relación laboral termina antes de diciembre."),
@@ -319,7 +371,6 @@ export const pages: SitePage[] = [
   article("vacaciones-no-disfrutadas-finiquito", "Vacaciones no disfrutadas en finiquito", "Cómo revisar días pendientes de vacaciones y prima vacacional al terminar la relación laboral."),
   article("aguinaldo-por-dias-trabajados", "Aguinaldo por días trabajados: fórmula", "Fórmula proporcional para estimar aguinaldo cuando no se trabajó todo el año."),
   article("checklist-antes-firmar-finiquito", "Checklist antes de firmar finiquito", "Lista breve de documentos, conceptos y alertas antes de firmar un finiquito o convenio."),
-  article("finiquito-por-renuncia-mexico", "Finiquito por renuncia en México 2026", "Qué conceptos revisar si renuncias en México: salario pendiente, aguinaldo, vacaciones y prima vacacional."),
   article("como-calcular-liquidacion-por-despido", "Cómo calcular liquidación por despido en México", "Guía práctica para separar indemnización, prima de antigüedad y prestaciones adeudadas tras un despido."),
   article("cuanto-me-toca-de-finiquito", "Cuánto me toca de finiquito en México", "Datos necesarios para estimar cuánto podría corresponderte de finiquito antes de firmar un recibo."),
   article("finiquito-si-trabaje-6-meses", "Finiquito si trabajé 6 meses en México", "Ejemplo y conceptos proporcionales comunes cuando la relación laboral duró aproximadamente seis meses."),
@@ -329,9 +380,38 @@ export const pages: SitePage[] = [
   article("que-pasa-si-no-me-pagan-finiquito", "¿Qué pasa si no me pagan finiquito en México?", "Pasos prácticos para documentar el adeudo, pedir desglose y buscar orientación si no recibes tu finiquito."),
   article("prima-vacacional-en-finiquito", "Prima vacacional en finiquito: cómo se calcula", "Explicación de la prima vacacional dentro del finiquito y su relación con vacaciones proporcionales."),
   article("liquidacion-con-salario-minimo", "Liquidación con salario mínimo en México", "Cómo estimar conceptos de liquidación cuando el salario diario se acerca al salario mínimo vigente."),
-  legal("about", "Acerca de Calculadoras Laborales MX", "Conoce el objetivo del sitio y el alcance de nuestras herramientas."),
-  legal("contact", "Contacto", "Forma de contacto para comentarios, correcciones y solicitudes editoriales."),
-  legal("privacy-policy", "Política de privacidad", "Información sobre privacidad, analítica y publicidad futura."),
+  {
+    ...legal(
+      "about",
+      "Acerca de Calculadoras Laborales MX",
+      "Calculadoras Laborales MX (herramientaslaborales.com) es un sitio independiente de herramientas gratuitas para estimar prestaciones laborales comunes en México: finiquito, liquidación por despido, aguinaldo, vacaciones y prima vacacional, y salario diario integrado.",
+    ),
+    description:
+      "Conoce qué hace Calculadoras Laborales MX, cómo trabajamos con fuentes oficiales de México y el alcance de nuestras herramientas.",
+  },
+  {
+    ...legal(
+      "contact",
+      "Contacto",
+      "¿Tienes una corrección, una duda sobre el funcionamiento de las calculadoras o una consulta de privacidad? Escríbenos a service@herramientaslaborales.com.",
+    ),
+    description:
+      "Contacto de Calculadoras Laborales MX para correcciones editoriales, funcionamiento de calculadoras y consultas de privacidad.",
+    introHtml:
+      '<p class="lead">¿Tienes una corrección, una duda sobre el funcionamiento de las calculadoras o una consulta de privacidad? Escríbenos a:</p><p class="contact-email"><a href="mailto:service@herramientaslaborales.com"><strong>service@herramientaslaborales.com</strong></a></p>',
+  },
+  {
+    ...legal(
+      "privacy-policy",
+      "Política de privacidad",
+      "Calculadoras Laborales MX (herramientaslaborales.com) ofrece calculadoras y guías gratuitas para estimar prestaciones laborales en México. Esta política explica qué datos se tratan cuando visitas el sitio.",
+    ),
+    description:
+      "Política de privacidad de Calculadoras Laborales MX: datos locales en el navegador, analítica, publicidad de Google AdSense, cookies y contacto.",
+    updatedDateNotice: `Última actualización: ${RELEASE_UPDATED_DATE}`,
+    disclaimer:
+      "Los cálculos de este sitio son estimaciones informativas para México. No sustituyen asesoría legal, fiscal o contable.",
+  },
   legal("terms", "Términos de uso", "Condiciones generales para usar este sitio y sus herramientas."),
   legal("disclaimer", "Aviso legal", "Limitaciones importantes sobre cálculos laborales, legales y fiscales."),
   legal("metodologia", "Metodología de cálculo", "Cómo calculamos estimaciones laborales, qué fuentes usamos y qué limitaciones aplican."),
@@ -348,7 +428,6 @@ export const guideGroups = [
     description: "Renuncia, salario pendiente, recibo de finiquito y pagos proporcionales.",
     toolSlug: "calculadora-finiquito",
     slugs: [
-      "finiquito-renuncia-voluntaria",
       "finiquito-por-renuncia-mexico",
       "cuanto-me-toca-de-finiquito",
       "finiquito-si-trabaje-6-meses",
@@ -393,17 +472,10 @@ export const guideGroups = [
     ],
   },
   {
-    title: "Guías por ciudad y salario",
-    description: "Casos prácticos para ubicaciones, salario variable y salario diario integrado.",
+    title: "Guías por salario y casos especiales",
+    description: "Casos prácticos para salario variable, trabajador de confianza, ISR y salario diario integrado.",
     toolSlug: "calculadora-sueldo-diario-integrado",
     slugs: [
-      "calculadora-finiquito-cdmx",
-      "calculadora-finiquito-puebla",
-      "calculadora-finiquito-edomex",
-      "calculadora-finiquito-guadalajara",
-      "calculadora-finiquito-monterrey",
-      "calculadora-finiquito-tijuana",
-      "calculadora-finiquito-veracruz",
       "finiquito-con-salario-variable",
       "finiquito-trabajador-confianza",
       "salario-diario-integrado-ejemplo",
@@ -472,23 +544,6 @@ function getArticleSections(slug: string): PageSection[] {
   const finiquitoTool = pagePath("calculadora-finiquito");
   const vacacionesTool = pagePath("calculadora-vacaciones");
   const sections: Record<string, PageSection[]> = {
-  "finiquito-renuncia-voluntaria": [
-    {
-      title: "Qué te corresponde al renunciar",
-      body:
-        "En una renuncia voluntaria normalmente se revisan salarios pendientes, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. La prima de antigüedad puede proceder si tienes 15 años o más de servicio, según la orientación de PROFEDET.",
-    },
-    {
-      title: "Documentos útiles",
-      body:
-        "Antes de firmar, ten a la mano contrato, recibos de nómina, fecha real de ingreso, fecha de salida, comprobantes de vacaciones tomadas y cualquier acuerdo de prestaciones superiores.",
-    },
-    {
-      title: "Señales de alerta",
-      body:
-        "No firmes una renuncia fechada de forma incorrecta, un recibo en blanco o una carta que no entiendes. Si hay diferencia importante entre tu estimación y la oferta, pide desglose por concepto.",
-    },
-  ],
   "liquidacion-por-despido-injustificado": [
     {
       title: "Finiquito no es lo mismo que liquidación",
@@ -504,130 +559,6 @@ function getArticleSections(slug: string): PageSection[] {
       title: "Cuándo buscar apoyo",
       body:
         "Si la empresa alega una causa de despido, te pide firmar renuncia o no entrega desglose, conviene acudir a PROFEDET o al centro de conciliación correspondiente antes de cerrar el caso.",
-    },
-  ],
-  "calculadora-finiquito-cdmx": [
-    {
-      title: "La regla laboral es federal",
-      body:
-        "Para trabajadores del apartado A, la base principal es la Ley Federal del Trabajo. Vivir o trabajar en CDMX no cambia por sí solo los días mínimos de aguinaldo, vacaciones o prima vacacional.",
-    },
-    {
-      title: "Datos que debes capturar",
-      body:
-        "Usa salario diario bruto, fecha de ingreso, fecha de salida y días de sueldo pendientes. Si tu sueldo mensual varía, calcula un promedio razonable o revisa tus recibos de nómina.",
-    },
-    {
-      title: "Diferencias frecuentes",
-      body:
-        "Las diferencias más comunes vienen de comisiones, bonos, vacaciones no registradas o prestaciones superiores. Esos conceptos deben revisarse con documentos de la relación laboral.",
-    },
-  ],
-  "calculadora-finiquito-puebla": [
-    {
-      title: "Calculadora de finiquito Puebla: uso recomendado",
-      body:
-        "Esta calculadora de finiquito Puebla estima salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Usa reglas laborales federales aplicables en México; Puebla orienta la búsqueda local y posibles trámites, pero no cambia por sí sola la fórmula base.",
-    },
-    {
-      title: "Cómo calcular finiquito en Puebla",
-      body:
-        "Captura tu salario diario bruto, fecha de ingreso, fecha de salida y días ya trabajados que aún no fueron pagados. La herramienta separa cada concepto para que puedas comparar el total con el recibo o propuesta del patrón.",
-    },
-    {
-      title: "Antes de firmar un finiquito en Puebla",
-      body:
-        "Pide un desglose por escrito antes de firmar. Si el patrón incluye conceptos con nombres distintos, solicita equivalencia clara para identificar salario pendiente, aguinaldo, vacaciones y prima vacacional.",
-    },
-    {
-      title: "Renuncia, despido o liquidación en Puebla",
-      body:
-        "Si buscas calcular finiquito por renuncia en Puebla, empieza por las prestaciones proporcionales. Si hubo despido o la empresa habla de liquidación, separa el finiquito de posibles conceptos indemnizatorios antes de comparar montos.",
-    },
-  ],
-  "calculadora-finiquito-edomex": [
-    {
-      title: "Uso para trabajadores en Edomex",
-      body:
-        "El Estado de México comparte la misma base laboral federal para conceptos mínimos como aguinaldo, vacaciones y prima vacacional. La ubicación ayuda a orientar búsquedas y trámites, pero no cambia por sí sola la fórmula base.",
-    },
-    {
-      title: "Datos para una estimación útil",
-      body:
-        "Captura salario diario bruto, fecha real de ingreso, fecha de salida y días pendientes de pago. Si trabajas cerca de CDMX o cambiaste de centro laboral, usa las fechas y recibos de la relación que estás revisando.",
-    },
-    {
-      title: "Cuándo pedir desglose",
-      body:
-        "Si la empresa entrega un total único, pide que separe salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Ese desglose facilita comparar la oferta con la calculadora.",
-    },
-  ],
-  "calculadora-finiquito-guadalajara": [
-    {
-      title: "Cálculo para Guadalajara",
-      body:
-        "Para una relación laboral en Guadalajara, la estimación se apoya en reglas federales. Los conceptos mínimos no dependen de la ciudad, pero la página te ayuda a revisar el caso con lenguaje y búsqueda local.",
-    },
-    {
-      title: "Qué revisar en nómina",
-      body:
-        "Usa recibos recientes para confirmar salario diario, pagos variables y vacaciones tomadas. Si recibías comisiones, bonos o prestaciones superiores, el resultado debe tratarse como una base de comparación, no como cierre definitivo.",
-    },
-    {
-      title: "Antes de firmar",
-      body:
-        "Compara el finiquito ofrecido con los conceptos separados. Si hay renuncia, convenio o salida por despido, revisa que el documento corresponda al motivo real de terminación.",
-    },
-  ],
-  "calculadora-finiquito-monterrey": [
-    {
-      title: "Estimación en Monterrey",
-      body:
-        "La calculadora sirve para trabajadores en Monterrey que necesitan una primera estimación de finiquito. Usa la Ley Federal del Trabajo como referencia general para prestaciones proporcionales.",
-    },
-    {
-      title: "Salario diario y variables",
-      body:
-        "En empleos con bonos, comisiones, turnos o pagos variables, conviene revisar varios recibos antes de capturar el salario diario. Una captura demasiado baja puede subestimar aguinaldo, vacaciones y prima vacacional.",
-    },
-    {
-      title: "Revisión del pago ofrecido",
-      body:
-        "Si recursos humanos entrega un monto diferente, pregunta qué conceptos incluyó y cuáles excluyó. Diferencias frecuentes vienen de días pendientes, vacaciones no disfrutadas o prestaciones superiores pactadas.",
-    },
-  ],
-  "calculadora-finiquito-tijuana": [
-    {
-      title: "Uso para Tijuana",
-      body:
-        "Esta página ayuda a estimar finiquito para trabajadores en Tijuana con salario en pesos mexicanos. La herramienta no calcula situaciones especiales de moneda, viáticos o pagos fronterizos no documentados.",
-    },
-    {
-      title: "Captura de fechas",
-      body:
-        "La fecha de ingreso y la fecha de salida determinan aguinaldo y vacaciones proporcionales. Si hubo reingresos, pausas o contratos separados, revisa cuál periodo debe usarse para el pago final.",
-    },
-    {
-      title: "Documentos recomendados",
-      body:
-        "Ten a la mano contrato, recibos de nómina, control de vacaciones y cualquier acuerdo de prestaciones. Esos documentos ayudan a explicar diferencias entre la estimación y la propuesta del patrón.",
-    },
-  ],
-  "calculadora-finiquito-veracruz": [
-    {
-      title: "Cálculo orientativo en Veracruz",
-      body:
-        "Para trabajadores en Veracruz, el finiquito normalmente incluye salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. La calculadora muestra un desglose inicial en MXN.",
-    },
-    {
-      title: "No mezclar conceptos",
-      body:
-        "Finiquito y liquidación no son lo mismo. Si hubo despido o disputa sobre la salida, separa prestaciones adeudadas de posibles conceptos indemnizatorios antes de aceptar una cifra final.",
-    },
-    {
-      title: "Cómo usar el resultado",
-      body:
-        "Usa el total como referencia para pedir un recibo detallado. Si el pago es menor, revisa días trabajados no pagados, vacaciones pendientes y si existe alguna prestación superior en contrato o política interna.",
     },
   ],
   "isr-finiquito-mexico": [
@@ -1221,62 +1152,100 @@ function getArticleSections(slug: string): PageSection[] {
   );
 }
 
-function getLegalSections(slug: string): { title: string; body: string }[] {
-  const sections: Record<string, { title: string; body: string }[]> = {
+function getLegalSections(slug: string): PageSection[] {
+  const metodologiaLink = `<a href="${pagePath("metodologia")}">Metodología de cálculo</a>`;
+  const privacyLink = `<a href="${pagePath("privacy-policy")}">Política de privacidad</a>`;
+  const aboutLink = `<a href="${pagePath("about")}">Acerca de Calculadoras Laborales MX</a>`;
+  const emailLink = `<a href="mailto:service@herramientaslaborales.com">service@herramientaslaborales.com</a>`;
+  const sections: Record<string, PageSection[]> = {
   about: [
     {
       title: "Qué hacemos",
       body:
-        "Calculadoras Laborales MX ofrece herramientas gratuitas para estimar prestaciones laborales comunes en México. El objetivo es ayudarte a entender los conceptos antes de revisar una propuesta de pago.",
+        "Ayudamos a trabajadores a entender, concepto por concepto, qué partidas suelen integrar un pago al terminar una relación laboral, antes de revisar o firmar cualquier recibo o convenio. Cada calculadora muestra el desglose por concepto y explica la fórmula aplicada, para que puedas cotejar línea por línea el documento que te entregue la empresa.",
     },
     {
       title: "Cómo trabajamos",
       body:
-        "Las calculadoras usan reglas generales de la Ley Federal del Trabajo, orientación pública de PROFEDET y salarios mínimos publicados por CONASAMI cuando son necesarios para topes estimados.",
+        "Las calculadoras usan las reglas generales de la Ley Federal del Trabajo (publicada por la Cámara de Diputados), la orientación pública de PROFEDET y los salarios mínimos publicados por CONASAMI cuando se requiere un tope de referencia.",
+      html: `<ul>
+  <li>Las calculadoras usan las reglas generales de la Ley Federal del Trabajo (publicada por la Cámara de Diputados), la orientación pública de PROFEDET y los salarios mínimos publicados por CONASAMI cuando se requiere un tope de referencia.</li>
+  <li>La página de ${metodologiaLink} documenta las fórmulas, las fuentes consultadas y las limitaciones de cada herramienta, incluida la fecha de la última revisión técnica.</li>
+  <li>Cuando cambian reglas relevantes (por ejemplo, los salarios mínimos de cada año), actualizamos las herramientas y la fecha de actualización de las páginas revisadas.</li>
+  <li>Los datos que capturas en las calculadoras se procesan en tu navegador y no se almacenan.</li>
+</ul>`,
     },
     {
       title: "Qué no hacemos",
       body:
-        "No damos asesoría legal personalizada, no representamos trabajadores o empresas y no sustituimos la revisión de una autoridad laboral, abogado, contador o área de nómina.",
+        "No damos asesoría legal personalizada, no representamos a trabajadores ni a empresas, y nuestras estimaciones no sustituyen la revisión de una autoridad laboral, un abogado, un contador o el área de nómina de tu empresa. Si existe un conflicto, un monto relevante o presión para firmar, busca apoyo de PROFEDET o de la autoridad de conciliación correspondiente.",
+    },
+    {
+      title: "Contacto",
+      body:
+        "Para correcciones editoriales, dudas sobre el funcionamiento del sitio o consultas de privacidad, escríbenos a service@herramientaslaborales.com. Consulta también nuestra Política de privacidad y la Metodología de cálculo.",
+      html: `<p>Para correcciones editoriales, dudas sobre el funcionamiento del sitio o consultas de privacidad, escríbenos a ${emailLink}. Consulta también nuestra ${privacyLink} y la ${metodologiaLink}.</p>`,
     },
   ],
   contact: [
     {
-      title: "Correcciones y comentarios",
+      title: "Para qué puedes escribirnos",
       body:
-        "Si encuentras un error de fórmula, contenido o accesibilidad, prepara la página, el dato esperado y la fuente que lo respalda. Eso permite revisar el cambio con mayor precisión.",
+        "Correcciones editoriales, funcionamiento del sitio y preguntas sobre privacidad, cookies o publicidad.",
+      html: `<ul>
+  <li>Correcciones editoriales: si detectas un error en una fórmula, un ejemplo o una guía, indícanos la página (URL) y el concepto afectado.</li>
+  <li>Funcionamiento del sitio: problemas para cargar una calculadora o ver un resultado.</li>
+  <li>Privacidad: preguntas sobre esta ${privacyLink} o sobre cookies y publicidad.</li>
+</ul>`,
     },
     {
-      title: "Solicitudes editoriales",
+      title: "Lo que no podemos hacer por correo",
       body:
-        "También puedes sugerir nuevas calculadoras o guías. Priorizamos temas con búsquedas claras, reglas verificables y utilidad práctica para trabajadores en México.",
-    },
-    {
-      title: "Casos personales",
-      body:
-        "No podemos resolver casos individuales desde el sitio. Para conflictos laborales, considera contactar a PROFEDET o la autoridad de conciliación correspondiente.",
+        "No ofrecemos asesoría legal personalizada ni revisamos casos individuales. Para orientación gratuita sobre tu situación laboral, acude a PROFEDET o a la autoridad de conciliación de tu entidad. Tampoco compartas por correo documentos sensibles (identificaciones, recibos de nómina completos o datos bancarios); no los necesitamos para responder consultas sobre el sitio.",
+      html: `<p>No ofrecemos asesoría legal personalizada ni revisamos casos individuales. Para orientación gratuita sobre tu situación laboral, acude a PROFEDET o a la autoridad de conciliación de tu entidad. Tampoco compartas por correo documentos sensibles (identificaciones, recibos de nómina completos o datos bancarios); no los necesitamos para responder consultas sobre el sitio.</p>
+<p>Respondemos los mensajes relacionados con el sitio en la medida de lo posible. Consulta también ${aboutLink} y nuestra ${privacyLink}.</p>`,
     },
   ],
   "privacy-policy": [
     {
-      title: "Datos de calculadora",
+      title: "Datos de las calculadoras",
       body:
-        "Los datos que escribes en las calculadoras se procesan en tu navegador. La versión inicial no envía salario, fechas ni resultados a un servidor propio.",
+        "Los datos que escribes en las calculadoras (salario, fechas, días pendientes y resultados) se procesan únicamente en tu navegador. No se envían a un servidor propio, no se almacenan y no se comparten con terceros. Al cerrar o recargar la página, esos datos desaparecen.",
     },
     {
-      title: "Analítica y publicidad",
+      title: "Analítica",
       body:
-        "El sitio puede usar herramientas de medición como Google Analytics o servicios similares para entender tráfico, páginas visitadas, dispositivo, país aproximado y rendimiento técnico. También puede integrar Google AdSense u otras redes publicitarias en el futuro. Esos proveedores pueden usar cookies, identificadores o tecnologías similares para medir anuncios, limitar frecuencia, detectar fraude y personalizar o contextualizar publicidad según sus propias políticas.",
+        "El sitio puede usar herramientas de medición como Google Analytics o servicios similares para entender el tráfico agregado: páginas visitadas, tipo de dispositivo, país aproximado y rendimiento técnico. Estas herramientas pueden usar cookies o identificadores similares. Nunca enviamos a estas herramientas los datos que capturas en las calculadoras.",
+    },
+    {
+      title: "Publicidad y cookies de terceros",
+      body:
+        "Este sitio muestra o puede mostrar anuncios de Google AdSense y de otros proveedores de publicidad. Puedes inhabilitar la publicidad personalizada en la Configuración de anuncios de Google (https://adssettings.google.com) o en www.aboutads.info.",
+      html: `<p>Este sitio muestra o puede mostrar anuncios de Google AdSense y de otros proveedores de publicidad.</p>
+<ul>
+  <li>Proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en tus visitas anteriores a este sitio web o a otros sitios web.</li>
+  <li>El uso de cookies publicitarias por parte de Google permite que Google y sus socios muestren anuncios basados en tu visita a este sitio y/o a otros sitios de Internet.</li>
+  <li>Terceros, incluido Google, pueden colocar y leer cookies en tu navegador, o usar balizas web (web beacons) e identificadores similares, como resultado de la publicación de anuncios en este sitio.</li>
+  <li>Puedes inhabilitar la publicidad personalizada visitando la Configuración de anuncios de Google (<a href="https://adssettings.google.com" target="_blank" rel="noreferrer">https://adssettings.google.com</a>). También puedes inhabilitar el uso de cookies de algunos proveedores externos para publicidad personalizada visitando <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">www.aboutads.info</a>.</li>
+  <li>Si en el futuro se integran otras redes publicitarias además de Google AdSense, esta política se actualizará para identificarlas y enlazar a sus sitios, donde podrás administrar tus preferencias.</li>
+</ul>
+<p>Además de las cookies publicitarias y de analítica, puedes bloquear o borrar las cookies en cualquier momento desde la configuración de tu navegador. Bloquearlas no impide usar las calculadoras.</p>`,
     },
     {
       title: "Datos de contacto",
       body:
-        "Puedes escribir a service@herramientaslaborales.com para consultas relacionadas con privacidad, correcciones editoriales o funcionamiento del sitio. Si más adelante habilitamos formularios, solo se solicitará la información necesaria para responder el mensaje. No compartiremos datos personales salvo obligación legal.",
+        "Si nos escribes por correo electrónico, usaremos tu dirección y el contenido de tu mensaje solo para responder tu consulta. No compartiremos datos personales con terceros salvo obligación legal. Puedes escribir a service@herramientaslaborales.com para consultas sobre privacidad, correcciones editoriales o el funcionamiento del sitio.",
+      html: `<p>Si nos escribes por correo electrónico, usaremos tu dirección y el contenido de tu mensaje solo para responder tu consulta. No compartiremos datos personales con terceros salvo obligación legal. Puedes escribir a ${emailLink} para consultas sobre privacidad, correcciones editoriales o el funcionamiento del sitio.</p>`,
     },
     {
-      title: "Control de cookies",
+      title: "Enlaces externos",
       body:
-        "Puedes bloquear o borrar cookies desde la configuración de tu navegador. Si se activan anuncios personalizados, los proveedores correspondientes podrán ofrecer mecanismos adicionales para administrar preferencias publicitarias.",
+        "Las guías enlazan a fuentes oficiales (por ejemplo, Ley Federal del Trabajo, PROFEDET y CONASAMI). No somos responsables de las políticas de privacidad de esos sitios externos.",
+    },
+    {
+      title: "Cambios a esta política",
+      body:
+        "Si esta política cambia, publicaremos la versión actualizada en esta misma página con su fecha de actualización.",
     },
   ],
   terms: [
@@ -1396,6 +1365,7 @@ function getLegalSections(slug: string): { title: string; body: string }[] {
 
 function article(slug: string, h1: string, summary: string, tool?: ToolKind): SitePage {
   const override = getArticleOverride(slug);
+  const wasUpdated = UPDATED_SLUGS.has(slug);
   return {
     slug,
     kind: "article",
@@ -1408,44 +1378,12 @@ function article(slug: string, h1: string, summary: string, tool?: ToolKind): Si
     sections: getArticleSections(slug),
     faqs: override.faqs ?? commonFaq,
     sources: officialSources,
+    ...(wasUpdated ? { updatedDate: RELEASE_UPDATED_DATE, updatedIso: RELEASE_UPDATED_ISO } : {}),
   };
 }
 
 function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" | "faqs">> {
   switch (slug) {
-    case "calculadora-finiquito-puebla":
-      return {
-        quickAnswer:
-          "Para calcular finiquito en Puebla, suma salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Si la salida fue por renuncia, revisa prestaciones proporcionales; si fue despido, separa finiquito y liquidación antes de firmar.",
-        faqs: [
-          {
-            question: "¿Cómo usar la calculadora de finiquito Puebla?",
-            answer:
-              "Ingresa salario diario bruto, fecha de ingreso, fecha de salida y días pendientes de pago. La calculadora muestra una estimación bruta en MXN separando salario pendiente, aguinaldo, vacaciones y prima vacacional.",
-          },
-          {
-            question: "¿Cómo calcular finiquito por renuncia en Puebla?",
-            answer:
-              "Usa salario diario, fecha de ingreso, fecha de salida, días pendientes de pago y vacaciones ya tomadas. En una renuncia normalmente revisas salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional.",
-          },
-          {
-            question: "¿El finiquito en Puebla se calcula diferente al resto de México?",
-            answer:
-              "Para trabajadores del sector privado, los conceptos mínimos se basan en la Ley Federal del Trabajo. Puebla puede importar para orientación o trámite local, pero no cambia por sí sola los días mínimos de aguinaldo, vacaciones o prima vacacional.",
-          },
-          {
-            question: "¿Puedo usar esta página como calculadora de liquidación Puebla?",
-            answer:
-              "Esta página estima finiquito. Si buscas liquidación en Puebla por despido, primero calcula las prestaciones pendientes y después revisa por separado indemnización, prima de antigüedad u otros conceptos que puedan aplicar.",
-          },
-          {
-            question: "¿Qué debo revisar antes de firmar finiquito en Puebla?",
-            answer:
-              "Revisa que el recibo separe salario pendiente, aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Si hay despido, presión para firmar o falta de desglose, busca orientación antes de aceptar.",
-          },
-          ...commonFaq,
-        ],
-      };
     case "finiquito-por-renuncia-mexico":
       return {
         quickAnswer:
@@ -2027,6 +1965,7 @@ function getArticleOverride(slug: string): Partial<Pick<SitePage, "quickAnswer" 
 }
 
 function legal(slug: string, h1: string, intro: string): SitePage {
+  const wasUpdated = UPDATED_SLUGS.has(slug);
   return {
     slug,
     kind: "legal",
@@ -2035,5 +1974,6 @@ function legal(slug: string, h1: string, intro: string): SitePage {
     h1,
     intro,
     sections: getLegalSections(slug),
+    ...(wasUpdated ? { updatedDate: RELEASE_UPDATED_DATE, updatedIso: RELEASE_UPDATED_ISO } : {}),
   };
 }

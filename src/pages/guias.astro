@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AdPlaceholder from "../components/AdPlaceholder.astro";
 import { articlePages, getPageBySlug, guideGroups, toolPages } from "../lib/pages";
-import { pagePath } from "../lib/site";
+import { pagePath, RELEASE_UPDATED_DATE, RELEASE_UPDATED_ISO } from "../lib/site";
 
 const title = "Guías laborales en México | Calculadoras Laborales MX";
 const description =
@@ -16,7 +16,7 @@ const groupedGuides = guideGroups.map((group) => ({
 }));
 ---
 
-<BaseLayout title={title} description={description} slug="guias">
+<BaseLayout title={title} description={description} slug="guias" updatedDate={RELEASE_UPDATED_DATE} updatedIso={RELEASE_UPDATED_ISO}>
   <section class="hero guides-hero">
     <div>
       <p class="eyebrow">Guías laborales</p>

@@ -2,26 +2,58 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ToolCalculator from "../components/ToolCalculator.astro";
 import AdPlaceholder from "../components/AdPlaceholder.astro";
-import { getRelatedPages, pages } from "../lib/pages";
+import { getRelatedPages, pages, redirectPages, type RedirectPage, type SitePage } from "../lib/pages";
 import { pagePath, SITE, updatedDate } from "../lib/site";
 
+type Props = {
+  page: SitePage | null;
+  redirect: RedirectPage | null;
+};
+
 export function getStaticPaths() {
-  return pages.map((page) => ({
-    params: { slug: page.slug },
-    props: { page },
-  }));
+  return [
+    ...pages.map((page) => ({
+      params: { slug: page.slug },
+      props: { page, redirect: null },
+    })),
+    ...redirectPages.map((redirect) => ({
+      params: { slug: redirect.slug },
+      props: { page: null, redirect },
+    })),
+  ];
 }
 
-const { page } = Astro.props;
-const related = getRelatedPages(page, 5);
+const { page, redirect } = Astro.props;
+const redirectTargetUrl = redirect ? new URL(pagePath(redirect.targetSlug), Astro.site ?? SITE.url).toString() : "";
+const redirectHtml = redirect
+  ? `<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="${redirectTargetUrl}" />
+    <meta http-equiv="refresh" content="0; url=${redirectTargetUrl}" />
+    <title>${redirect.title}</title>
+  </head>
+  <body>
+    <p>Esta página se movió a <a href="${redirectTargetUrl}">${redirect.label}</a>.</p>
+  </body>
+</html>
+`
+  : "";
+const related = page ? getRelatedPages(page, 5) : [];
+const pageUpdatedDate = page?.updatedDate ?? updatedDate;
 ---
 
+{redirect ? <Fragment set:html={redirectHtml} /> : page && (
 <BaseLayout title={page.title} description={page.description} slug={page.slug} faq={page.faqs} page={page}>
   <section class="hero">
     <div>
       <p class="eyebrow">{page.kind === "tool" ? "Calculadora gratuita" : page.kind === "legal" ? "Información del sitio" : "Guía laboral"}</p>
       <h1>{page.h1}</h1>
-      <p class="lead">{page.intro}</p>
+      {page.updatedDateNotice && <p class="muted">{page.updatedDateNotice}</p>}
+      {page.introHtml ? <div class="lead-rich" set:html={page.introHtml} /> : <p class="lead">{page.intro}</p>}
     </div>
     {page.tool ? <ToolCalculator tool={page.tool} /> : <AdPlaceholder />}
   </section>
@@ -45,17 +77,6 @@ const related = getRelatedPages(page, 5);
           {section.html ? <div class="rich-copy" set:html={section.html} /> : <p>{section.body}</p>}
         </section>
       ))}
-
-      {page.slug === "contact" && (
-        <section class="panel contact-card">
-          <h2>Correo de contacto</h2>
-          <p>
-            Para correcciones, sugerencias editoriales o temas de privacidad, escribe a{" "}
-            <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
-          </p>
-          <p class="muted">No podemos resolver casos laborales personales por correo.</p>
-        </section>
-      )}
 
       {page.formulaCards && (
         <section class="panel formulas">
@@ -101,7 +122,7 @@ const related = getRelatedPages(page, 5);
         <h2>Aviso importante</h2>
         <p>
           {page.disclaimer ??
-            `Estos cálculos son estimaciones informativas para México y fueron actualizados el ${updatedDate}. No sustituyen asesoría legal, fiscal o contable.`}
+            `Estos cálculos son estimaciones informativas para México y fueron actualizados el ${pageUpdatedDate}. No sustituyen asesoría legal, fiscal o contable.`}
         </p>
       </section>
     </article>
@@ -114,6 +135,7 @@ const related = getRelatedPages(page, 5);
     </aside>
   </section>
 </BaseLayout>
+)}
 
 <style>
   details {
@@ -149,7 +171,12 @@ const related = getRelatedPages(page, 5);
     margin: 8px 0;
   }
 
-  .contact-card a {
+  :global(.lead-rich .contact-email) {
+    margin-top: 8px;
+    font-size: 1.15rem;
+  }
+
+  :global(.lead-rich .contact-email a) {
     font-weight: 800;
   }
 

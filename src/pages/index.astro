@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AdPlaceholder from "../components/AdPlaceholder.astro";
 import ToolCalculator from "../components/ToolCalculator.astro";
-import { pagePath, SITE } from "../lib/site";
+import { pagePath, RELEASE_UPDATED_DATE, RELEASE_UPDATED_ISO, SITE } from "../lib/site";
 import { articlePages, getPageBySlug, guideGroups, toolPages } from "../lib/pages";
 
 const featuredGuides = articlePages.slice(0, 6);
@@ -13,7 +13,7 @@ const groupedGuides = guideGroups.map((group) => ({
 }));
 ---
 
-<BaseLayout title={`${SITE.name} | Calculadoras laborales para México`} description={SITE.description}>
+<BaseLayout title={`${SITE.name} | Calculadoras laborales para México`} description={SITE.description} updatedDate={RELEASE_UPDATED_DATE} updatedIso={RELEASE_UPDATED_ISO}>
   <section class="hero">
     <div>
       <p class="eyebrow"><i class="ri-check-line" aria-hidden="true"></i> Herramientas gratuitas en pesos mexicanos (MXN)</p>
